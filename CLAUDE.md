@@ -27,6 +27,7 @@ npm run build:desktop      # tsc + vite only, not the Tauri app
 cd apps/desktop/src-tauri && cargo +1.95.0 test   # needs rustc >= 1.92
 cd apps/mobile/android && ./gradlew assembleDebug --no-daemon
 cd apps/mobile/android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon   # test APK
+gh workflow run build-windows.yml --repo Pranavraut033/similia-app   # Windows installer and its checks, on the public copy
 npm run android --workspace=apps/mobile           # dev client on a device
 npm run dev --workspace=apps/web
 ```
@@ -42,7 +43,7 @@ There is no linter. `apps/web` has `npm run format` (Prettier).
 - **Only the desktop merges**, in `merge.rs`; a phone sends its changes and stores the result. Both read tables, columns and access from `packages/core/src/synced-tables.json`: change them there, then run `gen-sql.mjs`. Protocol: [docs/sync-contract.md](docs/sync-contract.md).
 - `apps/mobile`: React Native / Expo dev client (not Expo Go). Data access is in `src/db/repository.ts`; every write goes through `withWriteLock` (`db/client.ts`) and writes must not call other queued writes. Nearly all reads and writes check the person's role there (`requireRole`; a few, such as `getPatientFeeBalance`, do not); the desktop checks it on every command (`app.rs`) and the hub on every synced row (`merge.rs`). Audio capture, AES-GCM and certificate-pinned requests are a local Kotlin module, `modules/similia-native` (Android only).
 - `apps/desktop`: Tauri. The Rust side owns the database, its key in the OS keychain and the LAN sync hub (TLS, QR pairing, mDNS); React only calls commands. To run it with invented patients, set `SIMILIA_TEST_DIR` to a folder: records and key then stay there. **Debug builds only; a release build ignores it and uses the real keychain.**
-- Sync: phone pairs by scanning the desktop's QR code, pins its certificate, then sends its changed rows and receives every row changed since its last receive number, then moves recordings. Tried between the app on two emulators and the desktop app on a Mac, never with a real phone or Windows; finding the computer again by mDNS is untried.
+- Sync: phone pairs by scanning the desktop's QR code, pins its certificate, then sends its changed rows and receives every row changed since its last receive number, then moves recordings. Tried between the app on two emulators and the desktop app on a Mac, never with a real phone; on Windows only with a stand-in phone on the same GitHub machine. Finding the computer again by mDNS is untried.
 - `books.db` is built by the pipeline and is gitignored. **It is not copied automatically**: put it at `apps/mobile/assets/books.db` and `apps/desktop/src-tauri/resources/books.db`. Sources are fetched from the upstream `main` branch (cached in `cache/`), not a pinned commit, and checksums are recorded rather than verified. The build also rewrites `sources.manifest.json` and `apps/web/src/data/books-excerpt.json`.
 
 ## Backup

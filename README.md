@@ -2,7 +2,7 @@
 
 Patient tracking for multi-staff homoeopathy clinics: an Android app and a Windows/macOS desktop companion, built to work offline with encrypted data.
 
-> **Test version. Do not use it with real patient data yet.** It has run on Android emulators and a Mac with invented patients, never on a real phone or tablet or on Windows.
+> **Test version. Do not use it with real patient data yet.** It has run on Android emulators, a Mac and a GitHub Windows machine with invented patients, never on a real phone, tablet or Windows PC.
 
 ## Status
 
@@ -17,7 +17,7 @@ Checked on 1 January 2027 with the phone app on two emulators (phone and tablet 
 | Phone–computer sync | works both ways over local Wi-Fi, recordings included |
 | Backup and restore | encrypted with your passphrase, includes recordings; phone and computer open each other's files |
 | Books | materia medica and Organon can be read; **Kent's repertory is too damaged to search by symptom** |
-| Windows | prepared, never built ([how](apps/desktop/windows/README.md)) |
+| Windows | installer built and checked on a GitHub Windows machine; never on a real PC ([what was checked](apps/desktop/windows/README.md#what-has-been-checked)) |
 
 To try it, follow the [trial guide](docs/trial-guide.md). Every known gap: [docs/v2-spec.md §9](docs/v2-spec.md).
 
@@ -139,7 +139,7 @@ Mac app, written to `apps/desktop/src-tauri/target/release/bundle/macos/`:
 RUSTUP_TOOLCHAIN=1.95.0 npm run tauri --workspace=apps/desktop -- build
 ```
 
-The Windows installer has to be built on Windows: [apps/desktop/windows/README.md](apps/desktop/windows/README.md).
+The Windows installer has to be built on Windows, or on GitHub by hand-started workflow: [apps/desktop/windows/README.md](apps/desktop/windows/README.md).
 
 `npm install` from a clean clone was not re-run while writing this page.
 
@@ -159,7 +159,7 @@ The text comes from [a third-party compilation](https://github.com/drsamonline/h
 - Download links and checksums for Android, Windows and macOS: `[NEEDS: …]` markers on the website.
 - Support email, legal operator name and the DPDP Act 2023 contact details on the privacy pages.
 - A permanent Android signing key. Changing to it means removing the test app, which erases its records.
-- A Windows build, and a trial on a real phone, tablet and Windows PC, with real speech.
+- A trial on a real phone, tablet and Windows PC, with real speech.
 
 ## Documents
 

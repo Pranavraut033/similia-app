@@ -4,7 +4,7 @@ For the two people who try it first. **Invented patients only.** This is a test 
 
 You need an Android phone or tablet (Android 10 or newer), a Windows 10 or 11 computer, and one Wi-Fi network for all of them. An iPad or iPhone will not work.
 
-> **The Windows installer does not exist yet.** It has to be built on a Windows computer first ([how](../apps/desktop/windows/README.md)). Until then, try the phone and tablet alone. Everything except sync works without the computer.
+> The Windows installer was built and checked on a GitHub Windows machine, not on a real PC ([what was checked](../apps/desktop/windows/README.md#what-has-been-checked)). Everything except sync also works without the computer.
 
 ## 1. Phone or tablet
 
@@ -17,7 +17,7 @@ Screenshots are blocked on purpose.
 
 ## 2. Windows computer
 
-1. Open the setup file. Windows says **"Windows protected your PC"** because the file is not signed. Choose **More info**, then **Run anyway**.
+1. Open the setup file, `Similia_0.1.0_x64-setup.exe`. Windows says **"Windows protected your PC"** because the file is not signed. Choose **More info**, then **Run anyway**.
 2. Allow it to make changes. It needs that to let your phone through the firewall.
 3. In Windows, open **Settings, Network & internet, Wi-Fi**, your network, and choose **Private network**. On a Public network the phone cannot connect.
 4. If Windows asks whether Similia may use the network, tick **Private networks** only and allow it.

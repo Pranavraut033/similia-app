@@ -220,7 +220,7 @@ Not asked for in so many words; assumed (§10).
 
 ## 9. Where the code stands (1 January 2027)
 
-The alpha walkthrough was run with the real Android app (release build, two emulators standing for phone and tablet) and the real desktop app on a Mac (its screens driven in a browser through the test bridge, not in the app's own window), with invented patients. **Never tried: a real phone or tablet, Windows, real speech, a real printer. Not ready for real patient data.**
+The alpha walkthrough was run with the real Android app (release build, two emulators standing for phone and tablet) and the real desktop app on a Mac (its screens driven in a browser through the test bridge, not in the app's own window), with invented patients. On Windows, the installer and the release app were checked on a GitHub machine. **Never tried: a real phone or tablet, a real Windows PC, real speech, a real printer. Not ready for real patient data.**
 
 | Area | State | Main gap |
 |---|---|---|
@@ -234,7 +234,7 @@ The alpha walkthrough was run with the real Android app (release build, two emul
 | Backup | each app restores its own and the other's file | saving to Google Drive itself was not tried; no backup is offered before an upgrade (R-BR-4); a backup made before a patient withdrew consent still holds the recordings |
 | Books | materia medica and Organon readable | **Kent's repertory is not usable for searching by symptom:** the source mixes the two printed columns and holds no heading levels, so a rubric such as "night" has lost what it belongs to. It needs another source, not a fix here. Boericke's own repertory is left out for the same reason |
 | Privacy | encrypted at rest, screenshots blocked, roles checked | the log covers consent, waivers, reversals, archiving, staff, clinic, devices and backups, not reading |
-| Windows | prepared, never built | needs a build machine: [windows/README.md](../apps/desktop/windows/README.md) |
+| Windows | built and checked on a GitHub Windows machine: install, restart of the app, key, firewall rules, restore, uninstall | no real PC: restarting Windows, SmartScreen, installing offline, a real phone, printing. List: [windows/README.md](../apps/desktop/windows/README.md#what-has-been-checked) |
 | Signing | shared debug key | the permanent key does not exist; changing to it erases the app's records |
 | App UI | light and dark, English and Hindi, phone and tablet | the Hindi is machine-written and unread |
 
@@ -279,7 +279,7 @@ The alpha walkthrough was run with the real Android app (release build, two emul
 35. Closing a visit first asks to save or discard the prescription draft, and marks the patient's overdue reminders done.
 36. The front desk on the computer sees only Today, Patients, Follow-ups and Fees.
 37. No rubric coverage grid, and no animation on page changes on the computer.
-38. The Windows installer needs administrator rights, opens the firewall for Private and Domain networks only, and carries WebView2 (about 130 MB).
+38. The Windows installer needs administrator rights, opens the firewall for Private and Domain networks only, and carries WebView2, which makes it about 310 MB.
 39. A new computer takes a clinic only from the admin's device.
 40. A frequency the prescription line understands only in part, such as "3x daily", stays blank and is asked for.
 41. A replaced prescription prints with "Replaced by a newer prescription" above the patient's name.
