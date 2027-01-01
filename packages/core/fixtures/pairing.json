@@ -1,0 +1,53 @@
+{
+  "about": "peerToken is random; everything else is fixed. A new phone joins a clinic, and a new computer takes over a phone's clinic.",
+  "qr": {
+    "v": 2,
+    "host": "192.168.1.20",
+    "port": 47821,
+    "certSha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+    "pairToken": "0123456789abcdef0123456789abcdef",
+    "clinicId": "clinic1",
+    "clinicName": "Sample Clinic",
+    "expiresAt": 1760000120000
+  },
+  "newPhone": {
+    "request": {
+      "v": 2,
+      "schemaVersion": 3,
+      "pairToken": "0123456789abcdef0123456789abcdef",
+      "deviceId": "phone001",
+      "deviceName": "Doctor's phone",
+      "clinic": null
+    },
+    "response": {
+      "peerToken": "random",
+      "role": "doctor",
+      "clinicId": "clinic1",
+      "clinicName": "Sample Clinic",
+      "audioKey": "abababababababababababababababababababababababababababababababab",
+      "epoch": "0011223344556677"
+    }
+  },
+  "newComputer": {
+    "request": {
+      "v": 2,
+      "schemaVersion": 3,
+      "pairToken": "0123456789abcdef0123456789abcdef",
+      "deviceId": "phone001",
+      "deviceName": "Doctor's phone",
+      "clinic": {
+        "id": "clinic1",
+        "name": "Sample Clinic",
+        "audioKey": "abababababababababababababababababababababababababababababababab"
+      }
+    },
+    "response": {
+      "peerToken": "random",
+      "role": "admin_doctor",
+      "clinicId": "clinic1",
+      "clinicName": "Sample Clinic",
+      "audioKey": "abababababababababababababababababababababababababababababababab",
+      "epoch": "0011223344556677"
+    }
+  }
+}

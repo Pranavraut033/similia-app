@@ -1,0 +1,25 @@
+{
+  "name": "@similia/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema.sql": "./src/schema.sql",
+    "./hlc": "./src/hlc.ts",
+    "./sync": "./src/sync.ts",
+    "./validation": "./src/validation.ts",
+    "./pin": "./src/pin.ts",
+    "./prescription-pdf": "./src/prescription-pdf.ts",
+    "./i18n": "./src/i18n.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

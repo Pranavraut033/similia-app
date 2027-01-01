@@ -1,0 +1,281 @@
+{
+  "generatedAt": "2027-01-01T03:21:27.991Z",
+  "repository": "https://github.com/drsamonline/homoeopathic-materia-medica-repertory-json",
+  "licenseNote": "Strictly CC0 1.0 public-domain datasets. GPL v3 folder repertory/repertorium-publicum-2008/ is explicitly excluded.",
+  "attribution": "Original historical public-domain authors: William Boericke (1906, 1922), James Tyler Kent (1897), E. B. Nash (1899), Samuel Hahnemann (1842/1922). Digital compilation by Dr Sohil Momin.",
+  "files": [
+    {
+      "path": "materia_medica/boericke-pocket-manual-1906.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/materia_medica/boericke-pocket-manual-1906.json",
+      "sha256": "77cce23bee20e30de6f85f8a0446a42af5b0f024bd93cf86e13d79310546f1da",
+      "bytes": 1892085,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "materia_medica/nash-leaders-1899.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/materia_medica/nash-leaders-1899.json",
+      "sha256": "999e3694735ee9adf04e093b0cfc330f874605ac9c07e59d6bc8b48ee296fc66",
+      "bytes": 726148,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "treatise/organon-6th-1922.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/treatise/organon-6th-1922.json",
+      "sha256": "840adf53f26c7ddca48e6dff20064bb680ffad17e56b252b17ddf3c453e7d4db",
+      "bytes": 388924,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/index.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/index.json",
+      "sha256": "296ee3a5e58bda38a9532cce3391070c3cbf6d38b77db86454f97d5166b623ac",
+      "bytes": 450015,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/abdomen.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/abdomen.json",
+      "sha256": "ec46e0bcfaf0caa12d5dc5a6fbd7b39503c721c6bf190b9679b498b403a59966",
+      "bytes": 1170231,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/back.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/back.json",
+      "sha256": "d681f574c2783bd8fc0765ced1c80f6cf6e5bdd89139dbd9186f56d8439ec6fb",
+      "bytes": 1170718,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/bladder.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/bladder.json",
+      "sha256": "852ed4406ae5bd14557878832e9963bca4a6d4590566b447fed00ab60a6552a6",
+      "bytes": 358617,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/chest.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/chest.json",
+      "sha256": "79fa39b4c5eb023fa778a834b3aa368366f3eb73cab625fa805bd822f923bb45",
+      "bytes": 1067511,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/chill.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/chill.json",
+      "sha256": "75251aa0f438687ff834c04684ad5d8192d99bc71ba73f88432394c54ec615e5",
+      "bytes": 378613,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/cough.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/cough.json",
+      "sha256": "2d06c66db11e7ffc2cce342990fe942c2396b98e84e2b18317a753b5c6aae121",
+      "bytes": 783700,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/expectoration.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/expectoration.json",
+      "sha256": "3c5f219620c32dfa6e531a63ebbb288ea4d6a6452d16c0ca82e7d645e057effd",
+      "bytes": 289434,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/external-throat.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/external-throat.json",
+      "sha256": "810e22ef38f8e2320727e414dde597561894e2916c3c27ead06aacb606528bcc",
+      "bytes": 53934,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/extremities.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/extremities.json",
+      "sha256": "db8ff6573355555b8591b0e1b4b6c665c939eeef52294df22894825383564a50",
+      "bytes": 2627022,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/extremities-2.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/extremities-2.json",
+      "sha256": "83f333914423517828458a5e9fe37f79f839aefbec1e6cb8701825d329b02f6b",
+      "bytes": 2807812,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/face.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/face.json",
+      "sha256": "06c978845f1ad8ec594a85af365827b5325b038d8cba38efdcf01338b3d59fdf",
+      "bytes": 830852,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/fever.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/fever.json",
+      "sha256": "86bcf10694c1b82310bdd075b3ccbce6a6cce0ceff50d85e5e0977b282a4bf80",
+      "bytes": 355987,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/generalities.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/generalities.json",
+      "sha256": "d7e9b3aeaf55adf971e26a6308f6c64b4b50531d8d6e7c1fd14d978d97bd25c6",
+      "bytes": 2293210,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/genitalia.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/genitalia.json",
+      "sha256": "f0548bd4383bd500e96c4c3be496b01ae24b9863622fe5b34bd558c2446c9482",
+      "bytes": 1134908,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/head.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/head.json",
+      "sha256": "f9ef786c461e9c70ee8e6448abdfc2b169cc9508ef09abc643a43f97601ad20b",
+      "bytes": 3446967,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/hearing.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/hearing.json",
+      "sha256": "5189c4a8b6db6da00f2fbf39a12efd30ee9167fc1511aead8f11da4bc8b93b5e",
+      "bytes": 85905,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/kidneys.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/kidneys.json",
+      "sha256": "b585bfa92ddfba654cee62bea8e1cb47cb5eb6d863ce14684a9e0dc1fae31a52",
+      "bytes": 77417,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/larynx-and-trachea.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/larynx-and-trachea.json",
+      "sha256": "713bf90702b6b45565f44e961954960d74afa29e3cb79761476f8ed9210c4d7d",
+      "bytes": 228989,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/mind.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/mind.json",
+      "sha256": "5f40c11223427e4ef455fa31f951f9487e560d0a8af2f91bf4ac83f93396706f",
+      "bytes": 1781776,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/mouth.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/mouth.json",
+      "sha256": "6451331573153f505a913e914c8c0c2f84f5581f2253cf339f73c5d4b023850e",
+      "bytes": 767438,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/nose.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/nose.json",
+      "sha256": "b4a02edb21bd3102a55716036443fc124f7bf7ec4996d45d6dee9c9f67acd63d",
+      "bytes": 653164,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/perspiration.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/perspiration.json",
+      "sha256": "4b5bfd6a1564be63b9c02168298da8efb450e3473d6e672bde7379bef0494f2e",
+      "bytes": 227535,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/prostate-gland.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/prostate-gland.json",
+      "sha256": "4b1706dbf8fac9337ac640a8a32c1518cd737f188e69307a216cbec4d92acc9e",
+      "bytes": 35337,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/rectum.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/rectum.json",
+      "sha256": "7215e799525e2d189f8815ccb485542d66441e809cce6dc1989d9e653c9c494e",
+      "bytes": 638852,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/respiration.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/respiration.json",
+      "sha256": "6be64afabf37f0519fed33b96a09304adb4e4198cd2c9f984325f1e65ac886be",
+      "bytes": 348442,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/skin.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/skin.json",
+      "sha256": "2d7bc9b848996c0c5a2251f480ccf6e3b478b998ed527b645d73e2afddcf8cef",
+      "bytes": 987475,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/sleep.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/sleep.json",
+      "sha256": "0e1ceb6fc81f62a47f38eef1402e508fba4e9c7ce923ed61f74fdeda398f4b64",
+      "bytes": 70001,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/stomach.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/stomach.json",
+      "sha256": "0da9fddcacb363a930d829c8250e624cb0a055c9d4454d25507ba71501952a7a",
+      "bytes": 1462770,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/stool.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/stool.json",
+      "sha256": "9c7d255248b0f4cacb9cd43e5180d67a8a7b940c7eb5bee13e8e9c228465cf79",
+      "bytes": 256124,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/teeth.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/teeth.json",
+      "sha256": "29223329d7cb1f15b9b8a23ca4b4fade4eae0ff4d488be7fac873f359927cb0c",
+      "bytes": 392094,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/throat.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/throat.json",
+      "sha256": "a102e4807b54a4a7a361ffbf43ca443ede32950a833cca91fe6801bc96155d8b",
+      "bytes": 442299,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/urethra.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/urethra.json",
+      "sha256": "a27ebd5b6bdbf45ddbe1105edd038b218cca5d2293431bc9f4ffdd5d0336aecb",
+      "bytes": 215219,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/urine.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/urine.json",
+      "sha256": "94fe320e27c5cba5ad04b613ce118caa3dca970819442dfa9725dfc349551c4a",
+      "bytes": 313942,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/vertigo.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/vertigo.json",
+      "sha256": "0ae4f89345e53e1d685086833288085f13b17784dc5e5d530a1af1b86453313f",
+      "bytes": 241119,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    },
+    {
+      "path": "repertory/kent-1897/vision.json",
+      "url": "https://raw.githubusercontent.com/drsamonline/homoeopathic-materia-medica-repertory-json/main/repertory/kent-1897/vision.json",
+      "sha256": "1abae6ff16c0fdf85b6a5db8d3e2679aef4b2a555c72b72a4bec371033694595",
+      "bytes": 942069,
+      "license": "CC0-1.0 (compilation of pre-1929 public-domain text)"
+    }
+  ]
+}

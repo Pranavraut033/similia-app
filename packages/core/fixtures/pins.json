@@ -1,0 +1,47 @@
+[
+  {
+    "pin": "2580",
+    "stored": "pbkdf2-sha256$200000$000102030405060708090a0b0c0d0e0f$729aae37ea1246cdfc85f2c8b9b295132ac9446744b8ebe63a89f92f0c33995a",
+    "ok": true
+  },
+  {
+    "pin": "2581",
+    "stored": "pbkdf2-sha256$200000$000102030405060708090a0b0c0d0e0f$729aae37ea1246cdfc85f2c8b9b295132ac9446744b8ebe63a89f92f0c33995a",
+    "ok": false
+  },
+  {
+    "pin": "12345678",
+    "stored": "pbkdf2-sha256$120000$000102030405060708090a0b0c0d0e0f$2eafe9a2a3905b8fd3c35fd5d161f2356d6997bf319db4c574efc8d5242bbf92",
+    "ok": true
+  },
+  {
+    "pin": "2580",
+    "stored": "sha256$0f0e0d0c0b0a09080706050403020100$4b96ac1ebcaa0edf37748f0f80fbba8fff74b3b3652e200bb61a2f8970f46cec",
+    "ok": true
+  },
+  {
+    "pin": "0000",
+    "stored": "sha256$0f0e0d0c0b0a09080706050403020100$4b96ac1ebcaa0edf37748f0f80fbba8fff74b3b3652e200bb61a2f8970f46cec",
+    "ok": false
+  },
+  {
+    "pin": "2580",
+    "stored": "pbkdf2-sha256$1000$000102030405060708090a0b0c0d0e0f$85da899b998b59b08ed14c3f8e9556d1025002064b6d360e8e44ecebb287436d",
+    "ok": false
+  },
+  {
+    "pin": "2580",
+    "stored": "",
+    "ok": false
+  },
+  {
+    "pin": "",
+    "stored": "",
+    "ok": false
+  },
+  {
+    "pin": "2580",
+    "stored": "pbkdf2-sha256$200000$zz$00",
+    "ok": false
+  }
+]

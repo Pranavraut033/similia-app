@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_COPY } from '../content/site';
+---
+<BaseLayout copy={SITE_COPY.en} title="Page not found — Similia">
+  <Header copy={SITE_COPY.en} />
+  <main id="main-content" class="mx-auto max-w-2xl px-5 py-24 text-center">
+    <p class="mb-3 font-mono text-xs tracking-wider text-amber">404</p>
+    <h1 class="mb-4 text-3xl font-semibold text-ink">Page not found</h1>
+    <p class="mb-8 text-sm text-ink-muted">That page does not exist. Return to the Similia homepage.</p>
+    <a href="/" class="inline-block rounded bg-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-hover">
+      Go to Similia home
+    </a>
+  </main>
+  <Footer copy={SITE_COPY.en} />
+</BaseLayout>

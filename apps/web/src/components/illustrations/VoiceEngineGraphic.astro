@@ -1,0 +1,576 @@
+---
+import type { SiteCopy } from '../../content/site';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isHi = copy.lang === 'hi';
+
+const labels = isHi
+  ? {
+      ariaLabel:
+        'आवाज़ का चित्र: हिन्दी, मराठी, गुजराती और अंग्रेज़ी आवाज़ सहमति के बाद फ़ोन पर आवाज़ मॉडल तक जाती है और एन्क्रिप्टेड ऑडियो के रूप में सहेजी जाती है; क्लाउड नहीं, कुछ अपलोड नहीं।',
+      eyebrow: 'रिकॉर्डिंग का क्या होता है',
+      gateTop: 'सहमति',
+      gateOpenTag: 'माइक खुला',
+      gateClosedTag: 'माइक बंद',
+      chipTitle: 'आवाज़ मॉडल',
+      chipSub: 'फ़ोन पर',
+      chipFoot: 'ऑफ़लाइन',
+      vaultTitle: 'सहेजा ऑडियो',
+      vaultOpenTag: 'एन्क्रिप्टेड',
+      vaultPurgedTag: 'हटाया गया',
+      airGap: 'क्लाउड नहीं',
+      cloudTitle: 'अपलोड नहीं',
+      cloudSub: 'ट्रांसक्रिप्शन हेतु',
+      statusOpen: 'सहमति दर्ज — माइक चालू',
+      statusRevoked: 'सहमति वापस: माइक बंद',
+      btnToRevoke: 'सहमति रद्द करें',
+      btnToOpen: 'सहमति दर्ज करें — माइक खोलें',
+      legendMic: '4 भाषाएँ · मिश्रित बोलचाल',
+      legendChip: 'फ़ोन पर ट्रांसक्रिप्शन',
+      legendVault: 'एन्क्रिप्टेड ऑडियो',
+      legendCloud: 'ट्रांसक्रिप्शन के लिए अपलोड नहीं',
+    }
+  : {
+      ariaLabel:
+        'Voice illustration: Hindi, Marathi, Gujarati, and English speech goes through consent to the speech model on the phone and is saved as encrypted audio. No cloud, nothing uploaded.',
+      eyebrow: 'WHAT HAPPENS TO A RECORDING',
+      gateTop: 'CONSENT',
+      gateOpenTag: 'MIC OPEN',
+      gateClosedTag: 'LOCKED',
+      chipTitle: 'SPEECH MODEL',
+      chipSub: 'ON THE PHONE',
+      chipFoot: 'OFFLINE',
+      vaultTitle: 'SAVED AUDIO',
+      vaultOpenTag: 'ENCRYPTED',
+      vaultPurgedTag: 'DELETED',
+      airGap: 'NO CLOUD',
+      cloudTitle: 'NO UPLOAD',
+      cloudSub: 'TO TRANSCRIBE',
+      statusOpen: 'Consent Logged — Mic Open',
+      statusRevoked: 'Consent withdrawn: mic locked',
+      btnToRevoke: 'Revoke Consent',
+      btnToOpen: 'Log Consent — Reopen Mic',
+      legendMic: '4 languages, mixed speech',
+      legendChip: 'Transcribed on the phone',
+      legendVault: 'Encrypted audio',
+      legendCloud: 'Nothing uploaded to transcribe',
+    };
+---
+
+<figure
+  class="vg-root bg-[#fbf9f3] overflow-hidden"
+  data-consent-graphic
+  data-ambient-svg
+  data-state="open"
+>
+  <div class="border-b border-rule bg-paper-alt/60 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <span class="font-mono text-[11px] tracking-wider uppercase text-ink-muted">
+      {labels.eyebrow}
+    </span>
+    <span
+      class="vg-status-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
+      role="status"
+      aria-live="polite"
+      data-consent-status
+      data-status-open={labels.statusOpen}
+      data-status-revoked={labels.statusRevoked}
+    >
+      <span class="vg-status-dot h-2 w-2 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-consent-status-text>{labels.statusOpen}</span>
+    </span>
+  </div>
+
+  <p class="px-3 pt-2 font-mono text-[11px] text-ink-muted sm:hidden">{isHi ? 'पूरा चित्र देखने के लिए खिसकाएं →' : 'Swipe to see the whole diagram →'}</p>
+  <div class="overflow-x-auto p-3 sm:p-4" tabindex="0" role="group" aria-label={isHi ? 'रिकॉर्डिंग चित्र' : 'Recording diagram'}>
+    <svg
+      viewBox="0 0 960 280"
+      class="block w-full min-w-[680px] sm:min-w-0 h-auto"
+      role="img"
+      aria-label={labels.ariaLabel}
+    >
+      <defs>
+        <linearGradient id="vg-paper-light" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#efece5" stop-opacity="0.55" />
+        </linearGradient>
+        <linearGradient id="vg-chip-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#e6efe9" />
+        </linearGradient>
+        <linearGradient id="vg-vault-open" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5faf7" />
+          <stop offset="100%" stop-color="#e6efe9" />
+        </linearGradient>
+        <linearGradient id="vg-vault-revoked" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fdf6ee" />
+          <stop offset="100%" stop-color="#f6e7d6" />
+        </linearGradient>
+        <pattern
+          id="vg-cloud-hatch"
+          width="10"
+          height="10"
+          patternTransform="rotate(35)"
+          patternUnits="userSpaceOnUse"
+        >
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#d4dad5" stroke-width="1.2" />
+        </pattern>
+      </defs>
+
+      <!-- Architectural backing plate with subtle corner registration marks -->
+      <rect x="6" y="6" width="948" height="268" rx="8" fill="url(#vg-paper-light)" stroke="#d4dad5" stroke-width="1.25" />
+      <g stroke="#16201d" stroke-opacity="0.22" stroke-width="1">
+        <path d="M16 14 v8 M12 18 h8" />
+        <path d="M944 14 v8 M940 18 h8" />
+        <path d="M16 258 v8 M12 262 h8" />
+        <path d="M944 258 v8 M940 262 h8" />
+      </g>
+
+      <!-- 1. FOUR MULTI-SCRIPT SPEECH RIBBONS -->
+      <g class="vg-ribbons">
+        <!-- Base static guide curves -->
+        <path class="vg-ribbon-base" d="M126 52 C184 52, 202 124, 256 130" fill="none" stroke="#1e4d3b" stroke-width="1.6" stroke-linecap="round" />
+        <path class="vg-ribbon-base" d="M126 110 C184 110, 204 132, 256 136" fill="none" stroke="#1e4d3b" stroke-width="1.6" stroke-linecap="round" />
+        <path class="vg-ribbon-base" d="M126 168 C184 168, 204 146, 256 142" fill="none" stroke="#1e4d3b" stroke-width="1.6" stroke-linecap="round" />
+        <path class="vg-ribbon-base" d="M126 226 C184 226, 202 154, 256 148" fill="none" stroke="#1e4d3b" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- Flowing acoustic pulse dashes -->
+        <path class="vg-ambient vg-flow vg-flow-1" d="M126 52 C184 52, 202 124, 256 130" fill="none" stroke="#e59d56" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 22" />
+        <path class="vg-ambient vg-flow vg-flow-2" d="M126 110 C184 110, 204 132, 256 136" fill="none" stroke="#1e4d3b" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="12 20" />
+        <path class="vg-ambient vg-flow vg-flow-3" d="M126 168 C184 168, 204 146, 256 142" fill="none" stroke="#e59d56" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 22" />
+        <path class="vg-ambient vg-flow vg-flow-4" d="M126 226 C184 226, 202 154, 256 148" fill="none" stroke="#1e4d3b" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="12 20" />
+
+        <!-- Language pills (generous height for Devanagari & Gujarati matras) -->
+        <g class="vg-lang-chip">
+          <rect x="24" y="33" width="102" height="38" rx="7" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.35" />
+          <text x="75" y="53" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="14" font-weight="600" font-family="var(--font-sans)">हिन्दी</text>
+        </g>
+        <g class="vg-lang-chip">
+          <rect x="24" y="91" width="102" height="38" rx="7" fill="#fbf9f3" stroke="#1e4d3b" stroke-width="1.35" />
+          <text x="75" y="111" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="14" font-weight="600" font-family="var(--font-sans)">मराठी</text>
+        </g>
+        <g class="vg-lang-chip">
+          <rect x="24" y="149" width="102" height="38" rx="7" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.35" />
+          <text x="75" y="169" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="14" font-weight="600" font-family="var(--font-sans)">ગુજરાતી</text>
+        </g>
+        <g class="vg-lang-chip">
+          <rect x="24" y="207" width="102" height="38" rx="7" fill="#fbf9f3" stroke="#1e4d3b" stroke-width="1.35" />
+          <text x="75" y="227" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="13.5" font-weight="600" font-family="var(--font-sans)">English</text>
+        </g>
+      </g>
+
+      <!-- 2. PATIENT CONSENT LATCH CHAMBER -->
+      <g class="vg-consent-chamber">
+        <rect x="256" y="42" width="124" height="196" rx="10" fill="#ffffff" stroke="#16201d" stroke-width="1.5" />
+        <rect x="256" y="42" width="124" height="32" rx="10" fill="#efece5" />
+        <line x1="256" y1="74" x2="380" y2="74" stroke="#d4dad5" stroke-width="1.25" />
+        <text x="318" y="59" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="10.5" font-weight="600" letter-spacing="0.04em" font-family="var(--font-mono)">
+          {labels.gateTop}
+        </text>
+
+        <!-- Internal horizontal acoustic conduit -->
+        <rect x="260" y="126" width="116" height="26" fill="#f8f7f4" stroke="#d4dad5" stroke-width="1" />
+        <line class="vg-conduit-flow vg-ambient" x1="264" y1="139" x2="372" y2="139" stroke="#1e4d3b" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round" />
+
+        <!-- Lower locking socket pin -->
+        <rect x="292" y="162" width="18" height="14" rx="3" fill="#efece5" stroke="#16201d" stroke-width="1.35" />
+        <circle class="vg-lock-led" cx="301" cy="169" r="3" fill="#1e4d3b" />
+
+        <!-- Articulated gate latch arm anchored at pivot (301, 102) -->
+        <g transform="translate(301, 102)">
+          <g class="vg-gate-arm">
+            <rect x="-4.5" y="0" width="9" height="60" rx="4.5" fill="#1e4d3b" stroke="#16201d" stroke-width="1.35" />
+            <circle cx="0" cy="52" r="2.2" fill="#fbf9f3" />
+          </g>
+          <!-- Pivot hub -->
+          <circle cx="0" cy="0" r="8" fill="#fbf9f3" stroke="#16201d" stroke-width="1.5" />
+          <circle cx="0" cy="0" r="3" fill="#16201d" />
+        </g>
+
+        <!-- Chamber state badge -->
+        <g class="vg-gate-badge-open">
+          <rect x="274" y="194" width="88" height="26" rx="13" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.2" />
+          <text x="318" y="207" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="600" font-family="var(--font-sans)">
+            {labels.gateOpenTag}
+          </text>
+        </g>
+        <g class="vg-gate-badge-revoked">
+          <rect x="274" y="194" width="88" height="26" rx="13" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.2" />
+          <text x="318" y="207" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="10.5" font-weight="600" font-family="var(--font-sans)">
+            {labels.gateClosedTag}
+          </text>
+        </g>
+      </g>
+
+      <!-- Conduit: Consent Latch -> Whisper Chip -->
+      <g class="vg-bus-1">
+        <line x1="380" y1="139" x2="424" y2="139" stroke="#16201d" stroke-width="1.5" />
+        <line class="vg-ambient vg-flow vg-flow-bus" x1="380" y1="139" x2="424" y2="139" stroke="#1e4d3b" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round" />
+        <path d="M416 133 l8 6 l-8 6" fill="none" stroke="#16201d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- 3. ON-DEVICE SPEECH MODEL CHIP -->
+      <g class="vg-whisper-chip">
+        <!-- IC package pins (top & bottom) -->
+        <g stroke="#4a5854" stroke-width="2" stroke-linecap="round">
+          <line x1="454" y1="54" x2="454" y2="66" />
+          <line x1="474" y1="54" x2="474" y2="66" />
+          <line x1="494" y1="54" x2="494" y2="66" />
+          <line x1="514" y1="54" x2="514" y2="66" />
+          <line x1="534" y1="54" x2="534" y2="66" />
+          <line x1="554" y1="54" x2="554" y2="66" />
+
+          <line x1="454" y1="212" x2="454" y2="224" />
+          <line x1="474" y1="212" x2="474" y2="224" />
+          <line x1="494" y1="212" x2="494" y2="224" />
+          <line x1="514" y1="212" x2="514" y2="224" />
+          <line x1="534" y1="212" x2="534" y2="224" />
+          <line x1="554" y1="212" x2="554" y2="224" />
+        </g>
+
+        <!-- Chip housing -->
+        <rect x="426" y="66" width="156" height="146" rx="10" fill="url(#vg-chip-surface)" stroke="#16201d" stroke-width="1.6" />
+        <rect x="436" y="76" width="136" height="126" rx="6" fill="#ffffff" stroke="#d4dad5" stroke-width="1.1" />
+        <!-- Pin-1 orientation dot -->
+        <circle cx="445" cy="85" r="3" fill="#1e4d3b" />
+
+        <!-- Subtle internal spectral waveform -->
+        <g class="vg-chip-bars" fill="#1e4d3b">
+          <rect class="vg-ambient vg-bar vg-bar-1" x="454" y="100" width="5" height="22" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-2" x="464" y="92" width="5" height="30" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-3" x="474" y="96" width="5" height="26" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-4" x="484" y="88" width="5" height="34" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-2" x="494" y="94" width="5" height="28" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-1" x="504" y="98" width="5" height="24" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-3" x="514" y="90" width="5" height="32" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-4" x="524" y="96" width="5" height="26" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-1" x="534" y="102" width="5" height="20" rx="2.5" />
+          <rect class="vg-ambient vg-bar vg-bar-2" x="544" y="95" width="5" height="27" rx="2.5" />
+        </g>
+
+        <text x="504" y="146" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="12" font-weight="700" font-family="var(--font-mono)">
+          {labels.chipTitle}
+        </text>
+        <text x="504" y="166" text-anchor="middle" dominant-baseline="central" fill="#4a5854" font-size="11" font-weight="500" font-family="var(--font-sans)">
+          {labels.chipSub}
+        </text>
+        <rect x="462" y="178" width="84" height="18" rx="9" fill="#e6efe9" />
+        <text x="504" y="187" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="9.5" font-weight="600" font-family="var(--font-sans)">
+          {labels.chipFoot}
+        </text>
+      </g>
+
+      <!-- Conduit: Whisper Chip -> AES-256-GCM .sima Vault -->
+      <g class="vg-bus-2">
+        <line x1="582" y1="139" x2="626" y2="139" stroke="#16201d" stroke-width="1.5" />
+        <line class="vg-ambient vg-flow vg-flow-bus" x1="582" y1="139" x2="626" y2="139" stroke="#e59d56" stroke-width="2.4" stroke-dasharray="6 10" stroke-linecap="round" />
+        <path d="M618 133 l8 6 l-8 6" fill="none" stroke="#16201d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <!-- 4. AES-256-GCM .sima VAULT -->
+      <g class="vg-vault">
+        <rect class="vg-vault-bg-open" x="628" y="48" width="144" height="184" rx="10" fill="url(#vg-vault-open)" stroke="#1e4d3b" stroke-width="1.6" />
+        <rect class="vg-vault-bg-revoked" x="628" y="48" width="144" height="184" rx="10" fill="url(#vg-vault-revoked)" stroke="#9e500a" stroke-width="1.6" />
+
+        <!-- Vault padlock emblem -->
+        <g transform="translate(700, 98)">
+          <path class="vg-vault-shackle" d="M-13 -4 v-11 a13 13 0 0 1 26 0 v11" fill="none" stroke="#1e4d3b" stroke-width="2.4" stroke-linecap="round" />
+          <rect class="vg-vault-lock-body" x="-19" y="-4" width="38" height="30" rx="5" fill="#ffffff" stroke="#1e4d3b" stroke-width="1.75" />
+          <circle class="vg-vault-keyhole" cx="0" cy="9" r="3.5" fill="#1e4d3b" />
+          <line class="vg-vault-keyhole-stem" x1="0" y1="12" x2="0" y2="19" stroke="#1e4d3b" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Purge slash visible only when revoked -->
+          <line class="vg-purge-slash" x1="-22" y1="24" x2="22" y2="-16" stroke="#9e500a" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <text x="700" y="148" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="13" font-weight="700" font-family="var(--font-sans)">
+          {labels.vaultTitle}
+        </text>
+
+        <g class="vg-vault-badge-open">
+          <rect x="646" y="190" width="108" height="26" rx="13" fill="#ffffff" stroke="#1e4d3b" stroke-width="1.2" />
+          <text x="700" y="203" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="600" font-family="var(--font-sans)">
+            {labels.vaultOpenTag}
+          </text>
+        </g>
+        <g class="vg-vault-badge-revoked">
+          <rect x="642" y="190" width="116" height="26" rx="13" fill="#ffffff" stroke="#9e500a" stroke-width="1.2" />
+          <text x="700" y="203" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="10.5" font-weight="600" font-family="var(--font-sans)">
+            {labels.vaultPurgedTag}
+          </text>
+        </g>
+      </g>
+
+      <!-- Air-gap vertical rule -->
+      <g>
+        <line x1="790" y1="24" x2="790" y2="256" stroke="#d4dad5" stroke-width="1.5" stroke-dasharray="4 5" />
+        <rect x="765" y="24" width="50" height="18" rx="4" fill="#efece5" stroke="#d4dad5" stroke-width="1" />
+        <text x="790" y="33" text-anchor="middle" dominant-baseline="central" fill="#4a5854" font-size="8.5" font-weight="600" font-family="var(--font-mono)">
+          {labels.airGap}
+        </text>
+      </g>
+
+      <!-- 5. BARRED CLOUD: 0 KB ZONE -->
+      <g class="vg-cloud-zone">
+        <rect x="808" y="42" width="132" height="196" rx="10" fill="url(#vg-cloud-hatch)" stroke="#d4dad5" stroke-width="1.5" stroke-dasharray="5 4" />
+
+        <!-- Barred cloud silhouette -->
+        <g transform="translate(874, 114)">
+          <path
+            d="M-24 12 h46 a12 12 0 0 0 2 -23.8 a16 16 0 0 0 -30.5 -4.2 a13 13 0 0 0 -17.5 12 a10 10 0 0 0 0 16 z"
+            fill="#fbf9f3"
+            stroke="#4a5854"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <circle cx="0" cy="-1" r="24" fill="none" stroke="#9e500a" stroke-width="2" />
+          <line x1="-17" y1="16" x2="17" y2="-18" stroke="#9e500a" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <rect x="820" y="160" width="108" height="26" rx="5" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.15" />
+        <text x="874" y="173" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="11" font-weight="700" font-family="var(--font-mono)">
+          {labels.cloudTitle}
+        </text>
+        <text x="874" y="204" text-anchor="middle" dominant-baseline="central" fill="#4a5854" font-size="10.5" font-weight="500" font-family="var(--font-sans)">
+          {labels.cloudSub}
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="border-t border-rule bg-paper px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted list-none p-0 m-0">
+      <li class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true"></span>
+        <span>{labels.legendMic}</span>
+      </li>
+      <li class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2 w-2 rounded-full bg-forest/60" aria-hidden="true"></span>
+        <span>{labels.legendChip}</span>
+      </li>
+      <li class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#e59d56]" aria-hidden="true"></span>
+        <span>{labels.legendVault}</span>
+      </li>
+      <li class="inline-flex items-center gap-1.5">
+        <span class="inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true"></span>
+        <span>{labels.legendCloud}</span>
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="vg-toggle-btn btn-press inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-forest bg-forest-soft text-forest text-sm font-semibold hover:bg-forest hover:text-white cursor-pointer shrink-0"
+      aria-pressed="false"
+      data-consent-toggle
+      data-label-open={labels.btnToRevoke}
+      data-label-revoked={labels.btnToOpen}
+    >
+      {labels.btnToRevoke}
+    </button>
+  </figcaption>
+</figure>
+
+<style>
+  .vg-status-pill {
+    background-color: var(--color-forest-soft);
+    color: var(--color-forest);
+    border: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .vg-status-dot {
+    background-color: var(--color-forest);
+    transition: background-color 220ms ease;
+  }
+
+  .vg-root[data-state='revoked'] .vg-status-pill {
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber);
+    border-color: color-mix(in srgb, var(--color-amber) 35%, transparent);
+  }
+
+  .vg-root[data-state='revoked'] .vg-status-dot {
+    background-color: var(--color-amber);
+  }
+
+  .vg-root[data-state='revoked'] .vg-toggle-btn {
+    border-color: var(--color-amber);
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber);
+  }
+
+  .vg-root[data-state='revoked'] .vg-toggle-btn:hover {
+    background-color: var(--color-amber);
+    color: var(--color-white);
+  }
+
+  /* Gate latch arm rotation: open swings clear of conduit; revoked snaps shut vertically */
+  .vg-gate-arm {
+    transform: rotate(-78deg);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vg-root[data-state='revoked'] .vg-gate-arm {
+    transform: rotate(0deg);
+  }
+
+  .vg-root[data-state='revoked'] .vg-gate-arm rect {
+    fill: #9e500a;
+  }
+
+  .vg-root[data-state='revoked'] .vg-lock-led {
+    fill: #9e500a;
+  }
+
+  .vg-gate-badge-revoked,
+  .vg-vault-bg-revoked,
+  .vg-vault-badge-revoked,
+  .vg-purge-slash {
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .vg-gate-badge-open,
+  .vg-vault-bg-open,
+  .vg-vault-badge-open {
+    opacity: 1;
+    transition: opacity 240ms ease;
+  }
+
+  .vg-root[data-state='revoked'] .vg-gate-badge-open,
+  .vg-root[data-state='revoked'] .vg-vault-bg-open,
+  .vg-root[data-state='revoked'] .vg-vault-badge-open {
+    opacity: 0;
+  }
+
+  .vg-root[data-state='revoked'] .vg-gate-badge-revoked,
+  .vg-root[data-state='revoked'] .vg-vault-bg-revoked,
+  .vg-root[data-state='revoked'] .vg-vault-badge-revoked,
+  .vg-root[data-state='revoked'] .vg-purge-slash {
+    opacity: 1;
+  }
+
+  .vg-root[data-state='revoked'] .vg-vault-shackle,
+  .vg-root[data-state='revoked'] .vg-vault-lock-body,
+  .vg-root[data-state='revoked'] .vg-vault-keyhole-stem {
+    stroke: #9e500a;
+  }
+
+  .vg-root[data-state='revoked'] .vg-vault-keyhole {
+    fill: #9e500a;
+  }
+
+  /* Speech ribbons dim and settle when revoked */
+  .vg-ribbons,
+  .vg-bus-1,
+  .vg-bus-2,
+  .vg-whisper-chip {
+    transition: opacity 260ms ease, transform 280ms ease;
+  }
+
+  .vg-root[data-state='revoked'] .vg-ribbons .vg-ribbon-base {
+    opacity: 0.25;
+    stroke: #4a5854;
+  }
+
+  .vg-root[data-state='revoked'] .vg-flow,
+  .vg-root[data-state='revoked'] .vg-conduit-flow {
+    opacity: 0;
+    animation-play-state: paused;
+  }
+
+  .vg-root[data-state='revoked'] .vg-whisper-chip {
+    opacity: 0.55;
+  }
+
+  .vg-root[data-state='revoked'] .vg-bar {
+    animation-play-state: paused;
+    transform: scaleY(0.28);
+    fill: #9e500a;
+  }
+
+  /* Ambient signal flow animations */
+  .vg-flow {
+    animation: vg-dash-flow 2.4s linear infinite;
+  }
+
+  .vg-flow-2 {
+    animation-delay: -0.6s;
+  }
+
+  .vg-flow-3 {
+    animation-delay: -1.2s;
+  }
+
+  .vg-flow-4 {
+    animation-delay: -1.8s;
+  }
+
+  .vg-flow-bus,
+  .vg-conduit-flow {
+    animation: vg-dash-flow 1.4s linear infinite;
+  }
+
+  .vg-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: vg-bar-breathe 1.6s ease-in-out infinite alternate;
+    transition: transform 240ms ease, fill 240ms ease;
+  }
+
+  .vg-bar-2 {
+    animation-delay: -0.4s;
+  }
+
+  .vg-bar-3 {
+    animation-delay: -0.8s;
+  }
+
+  .vg-bar-4 {
+    animation-delay: -1.1s;
+  }
+
+  @keyframes vg-dash-flow {
+    from {
+      stroke-dashoffset: 32;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes vg-bar-breathe {
+    from {
+      transform: scaleY(0.45);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Pause off-screen or hidden tab ambient motion */
+  .vg-root.is-offscreen .vg-ambient {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vg-ambient {
+      animation: none !important;
+    }
+
+    .vg-gate-arm,
+    .vg-ribbons,
+    .vg-whisper-chip,
+    .vg-status-pill {
+      transition-duration: 120ms !important;
+    }
+  }
+
+  .vg-flow,
+  .vg-conduit-flow {
+    transition: opacity 240ms ease;
+  }
+</style>

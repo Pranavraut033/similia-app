@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type { SiteCopy } from '../content/site';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const altPrivacyHref = copy.lang === 'en' ? '/hi/privacy/' : '/privacy/';
+---
+
+<BaseLayout
+  copy={copy}
+  title={copy.privacyPage.title}
+  description={copy.privacyPage.metaDescription}
+  path={copy.privacyHref}
+>
+  <Header copy={copy} altHref={altPrivacyHref} />
+
+  <main id="main-content" class="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
+    <p class="mb-3 font-mono text-xs font-medium tracking-wider text-amber">{copy.privacyPage.eyebrow}</p>
+    <h1 class="mb-6 text-4xl font-semibold tracking-tight text-ink">{copy.privacyPage.heading}</h1>
+    <p class="mb-10 text-base leading-relaxed text-ink-muted">{copy.privacyPage.intro}</p>
+
+    <div class="space-y-8 border-t border-rule pt-8">
+      {copy.privacyPage.sections.map((sec) => (
+        <section>
+          <h2 class="mb-2 text-lg font-semibold text-ink">{sec.heading}</h2>
+          <p class="text-sm leading-relaxed text-ink-muted">{sec.body}</p>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-12 border-t border-rule pt-6">
+      <a href={copy.homeHref} class="text-sm font-semibold text-forest underline hover:text-forest-hover">
+        {copy.privacyPage.backHome}
+      </a>
+    </div>
+  </main>
+
+  <Footer copy={copy} />
+</BaseLayout>

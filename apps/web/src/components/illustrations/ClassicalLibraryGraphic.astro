@@ -1,0 +1,356 @@
+---
+import type { SiteCopy } from '../../content/site';
+import booksExcerpt from '../../data/books-excerpt.json';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isHi = copy.lang === 'hi';
+
+interface SpineStyle {
+  shortName: string;
+  heightClass: string;
+  clothColor: string;
+  accentColor: string;
+  bands: 1 | 2 | 3;
+  excerpt: string;
+  excerptLabel: string;
+  hasExcerpt: boolean;
+}
+
+const spineStyles: readonly SpineStyle[] = [
+  {
+    shortName: 'BOERICKE',
+    heightClass: 'h-[224px] sm:h-[240px]',
+    clothColor: '#1e4d3b',
+    accentColor: '#e59d56',
+    bands: 2,
+    excerpt: booksExcerpt.entries.aconitum.excerpt,
+    excerptLabel: isHi
+      ? 'अंश · Boericke 1906 · Aconitum Napellus (Mind)'
+      : 'Excerpt · Boericke 1906 · Aconitum Napellus (Mind)',
+    hasExcerpt: true,
+  },
+  {
+    shortName: 'KENT',
+    heightClass: 'h-[244px] sm:h-[260px]',
+    clothColor: '#1d363a',
+    accentColor: '#e59d56',
+    bands: 3,
+    excerpt: isHi
+      ? '59,114 रूब्रिक। पाठ में स्कैनिंग की गलतियाँ हैं जिन्हें सुधारना बाकी है।'
+      : '59,114 rubrics. The text has scanning errors that still need fixing.',
+    excerptLabel: isHi ? 'पुस्तक के बारे में' : 'About this book',
+    hasExcerpt: false,
+  },
+  {
+    shortName: 'NASH',
+    heightClass: 'h-[204px] sm:h-[218px]',
+    clothColor: '#2d3b2e',
+    accentColor: '#e59d56',
+    bands: 1,
+    excerpt: isHi
+      ? 'Nash की Leaders, Boericke और Kent के साथ ऑफ़लाइन पढ़ें।'
+      : "Nash's Leaders, readable offline alongside Boericke and Kent.",
+    excerptLabel: isHi ? 'पुस्तक के बारे में' : 'About this book',
+    hasExcerpt: false,
+  },
+  {
+    shortName: 'ORGANON',
+    heightClass: 'h-[216px] sm:h-[232px]',
+    clothColor: '#372822',
+    accentColor: '#e59d56',
+    bands: 2,
+    excerpt: booksExcerpt.organon1,
+    excerptLabel: copy.books.organonLabel,
+    hasExcerpt: true,
+  },
+];
+
+const volumes = copy.books.volumes.map((vol, idx) => {
+  const style = spineStyles[idx] ?? {
+    shortName: vol.year,
+    heightClass: 'h-[220px]',
+    clothColor: '#1e4d3b',
+    accentColor: '#e59d56',
+    bands: 2 as const,
+    excerpt: copy.books.sourceNote,
+    excerptLabel: vol.license,
+    hasExcerpt: false,
+  };
+  return { ...vol, ...style, idx };
+});
+
+const initial = volumes[0];
+
+const labels = isHi
+  ? {
+      shelfEyebrow: 'पुस्तक अलमारी',
+      ftsBadge: 'ऑफ़लाइन',
+      shelfHint: 'पुस्तक चुनें (← / → कुंजी)',
+      shelfAria: 'क्लासिकल होम्योपैथी पुस्तकें',
+      previewEyebrow: 'चुनी गई पुस्तक',
+      authorLabel: 'लेखक',
+    }
+  : {
+      shelfEyebrow: 'BOOKSHELF',
+      ftsBadge: 'OFFLINE',
+      shelfHint: 'Select a volume (← / → keys)',
+      shelfAria: 'Classical homeopathy books',
+      previewEyebrow: 'SELECTED BOOK',
+      authorLabel: 'Author',
+    };
+---
+
+<div
+  class="cl-root rounded-lg border border-night-rule bg-night-surface text-night-ink overflow-hidden"
+  data-library-graphic
+  data-active-index="0"
+  style="--active-slot: 0;"
+>
+  <div class="border-b border-night-rule bg-night/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <span class="font-mono text-[11px] tracking-wider uppercase text-night-muted">
+      {labels.shelfEyebrow}
+    </span>
+    <span class="inline-flex items-center gap-2 rounded-full border border-[#e59d56]/40 bg-[#e59d56]/10 px-3 py-0.5 font-mono text-[11px] font-medium text-[#e59d56]">
+      <span class="h-1.5 w-1.5 rounded-full bg-[#e59d56]" aria-hidden="true"></span>
+      {labels.ftsBadge}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left: Illuminated Archival Shelf -->
+    <div class="lg:col-span-6 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-night-rule flex flex-col justify-between bg-night/40">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="text-xs text-night-muted">{labels.shelfHint}</span>
+        <span class="font-mono text-[11px] text-[#e59d56]" data-book-slot-readout>01 / 04</span>
+      </div>
+
+      <!-- Overhead light beam rail -->
+      <div class="relative w-full overflow-hidden" aria-hidden="true">
+        <svg viewBox="0 0 400 58" class="block w-full h-14">
+          <defs>
+            <linearGradient id="cl-beam-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e59d56" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#e59d56" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Optical scanner track -->
+          <line x1="16" y1="8" x2="384" y2="8" stroke="#2a3632" stroke-width="2" stroke-linecap="round" />
+          <g class="cl-beam-group">
+            <rect x="26" y="4" width="48" height="7" rx="3.5" fill="#e59d56" />
+            <polygon points="34,11 66,11 94,58 6,58" fill="url(#cl-beam-grad)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Interactive archival book spines -->
+      <div
+        class="grid grid-cols-4 items-end gap-2 sm:gap-3 px-1 sm:px-2 pt-2"
+        role="group"
+        aria-label={labels.shelfAria}
+      >
+        {
+          volumes.map((vol) => (
+            <button
+              type="button"
+              class={`cl-spine group relative flex flex-col justify-between items-center min-h-[44px] ${vol.heightClass} w-full rounded-t-[4px] border px-1.5 py-3 text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#e59d56] focus-visible:outline-offset-2`}
+              style={`background-color: ${vol.clothColor};`}
+              aria-pressed={vol.idx === 0 ? 'true' : 'false'}
+              data-book-spine
+              data-active={vol.idx === 0 ? 'true' : 'false'}
+              data-index={String(vol.idx)}
+              data-year={vol.year}
+              data-title={vol.title}
+              data-author={vol.author}
+              data-kind={vol.kind}
+              data-license={vol.license}
+              data-excerpt={vol.excerpt}
+              data-excerpt-label={vol.excerptLabel}
+              data-has-excerpt={vol.hasExcerpt ? 'true' : 'false'}
+            >
+              <!-- Subtle deckled page block edge at top -->
+              <span
+                class="pointer-events-none absolute -top-[4px] inset-x-[4px] h-[3px] rounded-t-[2px] bg-[#f2f0ea]/70 border-t border-[#e59d56]/40"
+                aria-hidden="true"
+              ></span>
+
+              <!-- Linen weave texture overlay -->
+              <svg
+                class="pointer-events-none absolute inset-0 w-full h-full opacity-20"
+                viewBox="0 0 80 240"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <line x1="8" y1="0" x2="8" y2="240" stroke="#f2f0ea" stroke-width="0.75" stroke-opacity="0.45" />
+                <line x1="72" y1="0" x2="72" y2="240" stroke="#111615" stroke-width="1.2" stroke-opacity="0.5" />
+                <line x1="0" y1="24" x2="80" y2="24" stroke="#e59d56" stroke-width="1.2" />
+                {vol.bands >= 2 && <line x1="0" y1="30" x2="80" y2="30" stroke="#e59d56" stroke-width="0.8" />}
+                {vol.bands >= 3 && <line x1="0" y1="120" x2="80" y2="120" stroke="#e59d56" stroke-width="0.8" stroke-opacity="0.6" />}
+                <line x1="0" y1="208" x2="80" y2="208" stroke="#e59d56" stroke-width="1.2" />
+                {vol.bands >= 2 && <line x1="0" y1="214" x2="80" y2="214" stroke="#e59d56" stroke-width="0.8" />}
+              </svg>
+
+              <!-- Gilded year cartouche -->
+              <span class="relative z-10 inline-block rounded-[2px] border border-[#e59d56]/60 bg-night/55 px-1.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#e59d56]">
+                {vol.year}
+              </span>
+
+              <!-- Vertical book title on spine -->
+              <span class="relative z-10 cl-spine-title font-mono text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-night-ink select-none">
+                {vol.shortName}
+              </span>
+
+              <!-- Lower archival medallion -->
+              <span class="relative z-10 flex items-center justify-center w-5 h-5 rounded-full border border-[#e59d56]/55 bg-night/45" aria-hidden="true">
+                <span class="cl-spine-dot w-1.5 h-1.5 rounded-full bg-[#e59d56]/55"></span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Illustrated dark shelf ledge -->
+      <div class="relative mt-0" aria-hidden="true">
+        <svg viewBox="0 0 400 18" class="block w-full h-4.5" preserveAspectRatio="none">
+          <rect x="0" y="0" width="400" height="8" rx="2" fill="#2a3632" stroke="#3c4c47" stroke-width="1" />
+          <line x1="6" y1="2.5" x2="394" y2="2.5" stroke="#e59d56" stroke-opacity="0.32" stroke-width="1" />
+          <rect x="18" y="8" width="364" height="6" fill="#111615" opacity="0.6" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right: Adjacent Archival Folio Preview Card -->
+    <div class="lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between bg-night">
+      {
+        initial && (
+          <article class="relative rounded-md border border-night-rule bg-night-surface/75 p-4 sm:p-5 flex flex-col gap-4 h-full">
+            <!-- Subtle corner archival brass brackets -->
+            <span class="pointer-events-none absolute top-1.5 left-1.5 w-2.5 h-2.5 border-t border-l border-[#e59d56]/60" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-1.5 right-1.5 w-2.5 h-2.5 border-t border-r border-[#e59d56]/60" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-1.5 left-1.5 w-2.5 h-2.5 border-b border-l border-[#e59d56]/60" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-1.5 right-1.5 w-2.5 h-2.5 border-b border-r border-[#e59d56]/60" aria-hidden="true"></span>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-night-muted">
+                {labels.previewEyebrow}
+              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span
+                  class="rounded border border-[#e59d56]/50 bg-[#e59d56]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#e59d56]"
+                  data-book-year
+                >
+                  {initial.year}
+                </span>
+                <span
+                  class="rounded border border-night-rule bg-night px-2 py-0.5 font-mono text-[10.5px] text-night-muted"
+                  data-book-license
+                >
+                  {initial.license}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[#e59d56] mb-1" data-book-kind>
+                {initial.kind}
+              </p>
+              <h3 class="text-lg sm:text-xl font-semibold text-night-ink leading-snug" data-book-title>
+                {initial.title}
+              </h3>
+              <p class="mt-1 text-sm text-night-muted">
+                <span class="sr-only">{labels.authorLabel}: </span>
+                <span data-book-author>{initial.author}</span>
+              </p>
+            </div>
+
+            <div
+              class="cl-excerpt-box mt-auto rounded border border-night-rule bg-night/80 p-3.5 sm:p-4"
+              data-book-excerpt-wrap
+              data-has-excerpt={initial.hasExcerpt ? 'true' : 'false'}
+            >
+              <p class="font-mono text-[10.5px] uppercase tracking-wider text-[#e59d56] mb-2" data-book-excerpt-label>
+                {initial.excerptLabel}
+              </p>
+              <blockquote class="m-0 text-sm leading-relaxed text-night-ink/95 font-normal" data-book-excerpt>
+                {initial.excerpt}
+              </blockquote>
+            </div>
+          </article>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .cl-beam-group {
+    transform: translateX(calc(var(--active-slot, 0) * 100px));
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cl-spine {
+    border-color: rgba(242, 240, 234, 0.16);
+    box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.08), inset -3px 0 6px rgba(0, 0, 0, 0.32);
+    transform: translateY(0);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 140ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 200ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .cl-spine:hover {
+    border-color: rgba(229, 157, 86, 0.65);
+  }
+
+  .cl-spine:active {
+    scale: 0.97;
+  }
+
+  .cl-spine[data-active='true'],
+  .cl-spine[aria-pressed='true'] {
+    transform: translateY(-10px);
+    border-color: #e59d56;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(229, 157, 86, 0.45),
+      inset 2px 0 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .cl-spine[data-active='true'] .cl-spine-dot,
+  .cl-spine[aria-pressed='true'] .cl-spine-dot {
+    background-color: #e59d56;
+  }
+
+  .cl-spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .cl-excerpt-box[data-has-excerpt='true'] {
+    border-left: 3px solid #e59d56;
+  }
+
+  .cl-excerpt-box[data-has-excerpt='false'] {
+    border-left: 3px solid #1e4d3b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cl-beam-group,
+    .cl-spine {
+      transition: border-color 120ms ease, box-shadow 120ms ease !important;
+    }
+
+    .cl-spine[data-active='true'],
+    .cl-spine[aria-pressed='true'] {
+      transform: none !important;
+    }
+
+    .cl-spine:active {
+      scale: none;
+    }
+  }
+</style>

@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f8f7f4;
+  --color-paper-alt: #efece5;
+  --color-ink: #16201d;
+  --color-ink-muted: #4a5854;
+  --color-forest: #1e4d3b;
+  --color-forest-hover: #15382b;
+  --color-forest-soft: #e6efe9;
+  --color-amber: #9e500a;
+  --color-amber-soft: #f6e7d6;
+  --color-rule: #d4dad5;
+  --color-night: #111615;
+  --color-night-surface: #1a2220;
+  --color-night-rule: #2a3632;
+  --color-night-ink: #f2f0ea;
+  --color-night-muted: #b0bdb8;
+  --color-white: #ffffff;
+  --color-folio: #fbf9f3;
+  --color-amber-glow: #e59d56;
+
+  --shadow-desk: 0 24px 56px -24px rgba(22, 32, 29, 0.22), 0 8px 20px -12px rgba(22, 32, 29, 0.12);
+  --shadow-card: 0 10px 28px -18px rgba(22, 32, 29, 0.2), 0 2px 6px -3px rgba(22, 32, 29, 0.08);
+
+  --font-sans: "Instrument Sans", "Noto Sans Devanagari", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Loopsii-inspired hairline register grid with crisp corner registration dots */
+.register-grid {
+  border-color: var(--color-rule);
+}
+
+.register-cell {
+  position: relative;
+  border-color: var(--color-rule);
+}
+
+.reg-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: var(--color-ink);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.reg-dot-tl { top: -3px; left: -3px; }
+.reg-dot-tr { top: -3px; right: -3px; }
+.reg-dot-bl { bottom: -3px; left: -3px; }
+.reg-dot-br { bottom: -3px; right: -3px; }
+
+.night-dot {
+  background-color: var(--color-night-ink);
+  opacity: 0.35;
+}
+
+/* Keep hidden attribute winning over utility display classes */
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  background: var(--color-forest);
+  color: var(--color-white);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Keep Devanagari headlines airy and unclipped */
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3 {
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+/* ── 1. press-scale (entries/press-scale: PRESS_SCALE=0.96, ease-out down 140ms, overshoot release) ── */
+.btn-press {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.btn-press:active:not(:disabled) {
+  transform: scale(0.96);
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── 2. scroll-progress-bar (entries/scroll-progress-bar: thin reading bar along sticky header) ── */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background-color: var(--color-forest);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── 3. split-text-reveal (entries/split-text-reveal: RISE_MS=800ms, STAGGER_MS=110ms) ── */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line {
+  display: block;
+}
+
+html.has-motion .hero-line {
+  animation: similia-line-rise 800ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+@keyframes similia-line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.has-motion .hero-sub-enter {
+  animation: similia-soft-rise 520ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: var(--line-delay, 180ms);
+}
+
+@keyframes similia-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 4. scroll-triggered-reveal + staggered-list-entrance (REVEAL_MS=500ms, RISE_PX=32px) ── */
+html.has-motion [data-reveal]:not([data-reveal="visible"]) {
+  opacity: 0;
+}
+
+html.has-motion [data-reveal="visible"] {
+  --rise: 32px;
+}
+
+/* A one-off animation on `translate`, so `transform` and `transition` stay free for hover */
+html.has-motion [data-reveal="visible"] {
+  animation: similia-reveal 500ms cubic-bezier(0.2, 0, 0, 1) var(--stagger-ms, 0ms) backwards;
+}
+
+@keyframes similia-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 32px);
+  }
+}
+
+/* ── 5. sliding-pill-segmented-control (STIFFNESS=400, DAMPING=30 driven in TS) ── */
+.seg-track {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 0.375rem;
+  background-color: var(--color-white);
+}
+
+.seg-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 0.25rem;
+  background-color: var(--color-forest);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width, height;
+}
+
+.seg-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  color: var(--color-ink);
+  transition: color 180ms cubic-bezier(0.2, 0, 0, 1), transform 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.seg-tab:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .seg-tab:hover {
+    color: var(--color-forest);
+  }
+}
+
+.seg-tab[aria-selected="true"] {
+  color: var(--color-white);
+}
+
+/* Until the script has placed the pill, the selected tab carries its own fill */
+.seg-track:not(.is-ready) .seg-tab[aria-selected="true"] {
+  background-color: var(--color-forest);
+}
+
+/* ── 6. speaking-indicator waveform bars (SYLLABLE_MS=130, ATTACK_MS=50, RELEASE_MS=160) ── */
+.wave-bar {
+  flex: 1;
+  height: 28px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-forest) 78%, transparent);
+  transform-origin: center center;
+  transform: scaleY(var(--bar-level, 0.35));
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease;
+  will-change: transform;
+}
+
+.wave-bar.is-attack {
+  transition-duration: 50ms;
+}
+
+.wave-active .wave-bar {
+  background-color: var(--color-forest);
+}
+
+/* ── 7. Clinic Desk card cross-fade, Rx row entrance & LAN Wi-Fi pulse ── */
+.book-card-swap {
+  transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.book-card-swap.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.rx-item-enter {
+  animation: similia-rx-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes similia-rx-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sync-track {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--color-rule);
+}
+
+.sync-packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--color-forest);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+
+.sync-track.is-syncing .sync-packet {
+  opacity: 1;
+  animation: similia-lan-pulse 650ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.sync-track.is-synced .sync-packet {
+  opacity: 1;
+  width: 100%;
+  transform: translateX(0);
+  transition: opacity 180ms ease;
+}
+
+@keyframes similia-lan-pulse {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(270%);
+  }
+}
+
+/* ── 8. accordion (smooth FAQ open and close; unsupported browsers open instantly) ── */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 220ms cubic-bezier(0.2, 0, 0, 1),
+      content-visibility 220ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Pressed and hover feedback for text links and clickable rows */
+a:not(.btn-press),
+summary {
+  transition: color 160ms ease, opacity 120ms ease;
+}
+
+@media (hover: hover) {
+  summary:hover {
+    color: var(--color-forest);
+  }
+}
+
+a:not(.btn-press):active,
+summary:active {
+  opacity: 0.7;
+}
+
+/* ── 9. Tactile paper, folio, slip & navigation utilities ── */
+.hero-sunlight {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(62% 58% at 14% 8%, color-mix(in srgb, #f6e7d6 48%, transparent), transparent 68%),
+    radial-gradient(48% 52% at 88% 18%, color-mix(in srgb, #e6efe9 44%, transparent), transparent 72%),
+    linear-gradient(
+      128deg,
+      color-mix(in srgb, #f6e7d6 24%, transparent) 0%,
+      transparent 48%,
+      color-mix(in srgb, #e6efe9 20%, transparent) 100%
+    );
+}
+
+.folio-spread {
+  background-color: var(--color-folio);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 46%,
+    rgba(22, 32, 29, 0.03) 49.2%,
+    rgba(22, 32, 29, 0.075) 50%,
+    rgba(22, 32, 29, 0.025) 50.8%,
+    transparent 54%,
+    transparent 100%
+  );
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow-card);
+}
+
+.rx-pad {
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow-card);
+  background-image:
+    radial-gradient(circle at 6px 0, var(--color-paper) 2.5px, transparent 3px),
+    repeating-linear-gradient(90deg, var(--color-rule) 0 6px, transparent 6px 12px);
+  background-size: 12px 6px, 100% 1px;
+  background-position: 0 0, 0 12px;
+  background-repeat: repeat-x, no-repeat;
+}
+
+.card-lift {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-ink) 26%, var(--color-rule));
+  box-shadow: var(--shadow-card);
+}
+
+.svg-draw-path {
+  transition: stroke-dashoffset 680ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.svg-draw-path.is-drawn,
+.is-drawn .svg-draw-path {
+  stroke-dashoffset: 0;
+}
+
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+[data-nav-link] {
+  position: relative;
+}
+
+[data-nav-link]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-forest);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 180ms ease;
+  pointer-events: none;
+}
+
+[data-nav-link][aria-current="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.touch-target {
+  min-height: 44px;
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(22, 32, 29, 0.03) 0.75px, transparent 0.75px);
+  background-size: 6px 6px;
+}
+
+/* ── Reduced motion: keep information, swap movement for calm fades ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-press,
+  .btn-press:active:not(:disabled),
+  .seg-tab:active {
+    transform: none !important;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+    transition: border-color 120ms ease, box-shadow 120ms ease !important;
+  }
+
+  .svg-draw-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  [data-nav-link]::after {
+    transform: scaleX(1) !important;
+    transition: opacity 120ms ease !important;
+  }
+
+  html.has-motion .hero-line,
+  html.has-motion .hero-sub-enter {
+    animation: similia-fade-only 150ms ease both !important;
+    animation-delay: 0ms !important;
+  }
+
+  html.has-motion [data-reveal="visible"] {
+    animation: similia-fade-only 150ms ease backwards;
+  }
+
+  .rx-item-enter {
+    animation: similia-fade-only 150ms ease both !important;
+  }
+
+  details::details-content {
+    transition: none !important;
+  }
+
+  summary > span {
+    transition: none !important;
+  }
+
+  .book-card-swap.is-swapping {
+    transform: none !important;
+  }
+
+  .sync-track.is-syncing .sync-packet {
+    animation: none !important;
+    width: 100%;
+    transform: translateX(0);
+    transition: opacity 150ms ease;
+  }
+
+  .wave-bar {
+    transition: opacity 150ms ease, background-color 150ms ease !important;
+  }
+}
+
+@keyframes similia-fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

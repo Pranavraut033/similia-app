@@ -1,0 +1,52 @@
+[package]
+name = "similia-desktop"
+version = "0.1.0"
+description = "Similia companion desktop workstation and local Wi-Fi TLS sync hub"
+edition = "2021"
+
+[lib]
+name = "similia_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+rusqlite = { version = "0.32", features = ["bundled-sqlcipher", "serde_json"] }
+axum = "0.7"
+axum-server = { version = "0.7", features = ["tls-rustls-no-provider"] }
+# ring only: the default, aws-lc, needs extra build tools on Windows.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rcgen = "0.13"
+sha2 = "0.10"
+hex = "0.4"
+aes-gcm = "0.10"
+argon2 = "0.5"
+rand = "0.8"
+# Without a platform feature keyring 3 uses an in-memory mock and the database key is lost on exit.
+keyring = { version = "3", features = ["apple-native", "windows-native"] }
+mdns-sd = "0.11"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+local-ip-address = "0.6"
+base64 = "0.22"
+
+# PBKDF2 for PINs and backups. Already in the build through rustls.
+ring = "0.17"
+# Backups are a zip inside the encrypted envelope, as the phone writes them.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# SQLCipher uses Apple's own crypto on a Mac. Windows has none it can use, so OpenSSL is built in (needs Perl to build).
+[target.'cfg(windows)'.dependencies]
+rusqlite = { version = "0.32", features = ["bundled-sqlcipher-vendored-openssl"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

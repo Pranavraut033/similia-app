@@ -1,0 +1,250 @@
+{
+  "about": "One phone and one computer, two syncs. Both apps are tested against this file. serverTime differs on every run.",
+  "hubBefore": [
+    "INSERT INTO clinic_config (id, clinic_name, hlc, updated_by) VALUES ('clinic1', 'Sample Clinic', '1760000000001:0000:hub00001', 'doc1');",
+    "INSERT INTO staff_members (id, name, role, pin_hash, hlc, updated_by) VALUES ('doc1', 'Dr Sample', 'admin_doctor', '', '1760000000002:0000:hub00001', 'doc1');",
+    "INSERT INTO patients (id, clinic_uid, full_name, phone, hlc, updated_by) VALUES ('p1', 'SIM-HUB0-0001', 'Meera Sample', '0000000001', '1760000000003:0000:hub00001', 'doc1');",
+    "INSERT INTO visits (id, patient_id, doctor_id, visit_date, progress_notes, hlc, updated_by) VALUES ('v1', 'p1', 'doc1', '2026-01-01', 'slept badly', '1760000000004:0000:hub00001', 'doc1');"
+  ],
+  "first": {
+    "request": {
+      "v": 2,
+      "schemaVersion": 3,
+      "epoch": "0011223344556677",
+      "cursor": 0,
+      "changes": {}
+    },
+    "response": {
+      "audioWanted": [],
+      "cursor": 4,
+      "epoch": "0011223344556677",
+      "rejected": [],
+      "rows": {
+        "clinic_config": [
+          {
+            "address": "",
+            "auto_lock_minutes": 5,
+            "clinic_name": "Sample Clinic",
+            "currency": "INR",
+            "default_locale": "en",
+            "deleted_at": null,
+            "doctor_reg_no": "",
+            "hlc": "1760000000001:0000:hub00001",
+            "id": "clinic1",
+            "phone": "",
+            "updated_by": "doc1"
+          }
+        ],
+        "patients": [
+          {
+            "address": "",
+            "allergies": "",
+            "area": "",
+            "blood_group": "",
+            "clinic_uid": "SIM-HUB0-0001",
+            "deleted_at": null,
+            "dob_or_age": "",
+            "emergency_name": "",
+            "emergency_phone": "",
+            "emergency_relation": "",
+            "family_history": "",
+            "full_name": "Meera Sample",
+            "hlc": "1760000000003:0000:hub00001",
+            "id": "p1",
+            "medical_history": "",
+            "occupation": "",
+            "past_treatment": "",
+            "phone": "0000000001",
+            "pincode": "",
+            "sex": "other",
+            "updated_by": "doc1"
+          }
+        ],
+        "staff_members": [
+          {
+            "active": 1,
+            "deleted_at": null,
+            "hlc": "1760000000002:0000:hub00001",
+            "id": "doc1",
+            "name": "Dr Sample",
+            "pin_hash": "",
+            "reg_no": "",
+            "role": "admin_doctor",
+            "updated_by": "doc1"
+          }
+        ],
+        "visits": [
+          {
+            "appointment_id": null,
+            "chief_complaints": "",
+            "closed_at": null,
+            "deleted_at": null,
+            "diagnosis": "",
+            "doctor_id": "doc1",
+            "during_acute": "",
+            "female_complaint": "",
+            "hlc": "1760000000004:0000:hub00001",
+            "id": "v1",
+            "next_followup_at": null,
+            "other_treatment": "",
+            "patient_id": "p1",
+            "progress_notes": "slept badly",
+            "symptoms_json": "{}",
+            "updated_by": "doc1",
+            "visit_date": "2026-01-01",
+            "visit_type": "follow_up"
+          }
+        ]
+      },
+      "serverTime": 1760000100000
+    }
+  },
+  "phoneEdit": [
+    "UPDATE patients SET phone = '0000000002', hlc = '1760000000010:0000:phone001', updated_by = 'doc1' WHERE id = 'p1';",
+    "UPDATE visits SET progress_notes = 'slept badly, woke at 3', hlc = '1760000000011:0000:phone001', updated_by = 'doc1' WHERE id = 'v1';",
+    "INSERT INTO appointments (id, patient_id, staff_id, scheduled_at, hlc, updated_by) VALUES ('a1', 'p1', 'doc1', '2026-01-08T05:00:00.000Z', '1760000000012:0000:phone001', 'doc1');"
+  ],
+  "hubEdit": [
+    "UPDATE visits SET progress_notes = 'slept badly, was thirsty', diagnosis = 'to be decided', hlc = '1760000000009:0000:hub00001', updated_by = 'doc1' WHERE id = 'v1';"
+  ],
+  "second": {
+    "request": {
+      "v": 2,
+      "schemaVersion": 3,
+      "epoch": "0011223344556677",
+      "cursor": 4,
+      "changes": {
+        "patients": [
+          {
+            "id": "p1",
+            "hlc": "1760000000010:0000:phone001",
+            "updated_by": "doc1",
+            "set": {
+              "phone": "0000000002"
+            },
+            "was": {
+              "phone": "0000000001"
+            }
+          }
+        ],
+        "appointments": [
+          {
+            "id": "a1",
+            "hlc": "1760000000012:0000:phone001",
+            "updated_by": "doc1",
+            "set": {
+              "patient_id": "p1",
+              "staff_id": "doc1",
+              "scheduled_at": "2026-01-08T05:00:00.000Z",
+              "duration_min": 20,
+              "status": "scheduled",
+              "reason": "",
+              "notes": "",
+              "deleted_at": null
+            },
+            "was": null
+          }
+        ],
+        "visits": [
+          {
+            "id": "v1",
+            "hlc": "1760000000011:0000:phone001",
+            "updated_by": "doc1",
+            "set": {
+              "progress_notes": "slept badly, woke at 3"
+            },
+            "was": {
+              "progress_notes": "slept badly"
+            }
+          }
+        ]
+      }
+    },
+    "response": {
+      "audioWanted": [],
+      "cursor": 9,
+      "epoch": "0011223344556677",
+      "rejected": [],
+      "rows": {
+        "appointments": [
+          {
+            "deleted_at": null,
+            "duration_min": 20,
+            "hlc": "1760000000012:0000:phone001",
+            "id": "a1",
+            "notes": "",
+            "patient_id": "p1",
+            "reason": "",
+            "scheduled_at": "2026-01-08T05:00:00.000Z",
+            "staff_id": "doc1",
+            "status": "scheduled",
+            "updated_by": "doc1"
+          }
+        ],
+        "edit_conflicts": [
+          {
+            "deleted_at": null,
+            "field_name": "progress_notes",
+            "hlc": "1760000100000:0000:hub00001",
+            "id": "121373efaffef475bb49dc79800b5ff0",
+            "losing_hlc": "1760000000009:0000:hub00001",
+            "losing_staff_id": "doc1",
+            "losing_value": "slept badly, was thirsty",
+            "resolved_at": null,
+            "row_id": "v1",
+            "table_name": "visits",
+            "updated_by": "hub"
+          }
+        ],
+        "patients": [
+          {
+            "address": "",
+            "allergies": "",
+            "area": "",
+            "blood_group": "",
+            "clinic_uid": "SIM-HUB0-0001",
+            "deleted_at": null,
+            "dob_or_age": "",
+            "emergency_name": "",
+            "emergency_phone": "",
+            "emergency_relation": "",
+            "family_history": "",
+            "full_name": "Meera Sample",
+            "hlc": "1760000000010:0000:phone001",
+            "id": "p1",
+            "medical_history": "",
+            "occupation": "",
+            "past_treatment": "",
+            "phone": "0000000002",
+            "pincode": "",
+            "sex": "other",
+            "updated_by": "doc1"
+          }
+        ],
+        "visits": [
+          {
+            "appointment_id": null,
+            "chief_complaints": "",
+            "closed_at": null,
+            "deleted_at": null,
+            "diagnosis": "to be decided",
+            "doctor_id": "doc1",
+            "during_acute": "",
+            "female_complaint": "",
+            "hlc": "1760000000011:0000:phone001",
+            "id": "v1",
+            "next_followup_at": null,
+            "other_treatment": "",
+            "patient_id": "p1",
+            "progress_notes": "slept badly, woke at 3",
+            "symptoms_json": "{}",
+            "updated_by": "doc1",
+            "visit_date": "2026-01-01",
+            "visit_type": "follow_up"
+          }
+        ]
+      },
+      "serverTime": 1760000100000
+    }
+  }
+}

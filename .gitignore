@@ -1,0 +1,42 @@
+# Dependencies & builds
+node_modules/
+dist/
+.astro/
+build/
+coverage/
+*.tsbuildinfo
+
+# Mobile native build caches
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/local.properties
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+apps/mobile/.expo/
+
+# Desktop Rust build caches
+apps/desktop/src-tauri/target/
+
+# Raw downloaded book cache (reproducible via books-pipeline)
+packages/books-pipeline/cache/
+packages/books-pipeline/dist/*.db
+apps/mobile/assets/books.db
+apps/desktop/src-tauri/resources/books.db
+
+# Encrypted patient data, audio, backups, secrets
+*.similia-bak
+*.sima
+!packages/core/fixtures/*.sima
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# The finished Windows installer, kept locally
+apps/desktop/windows/out/

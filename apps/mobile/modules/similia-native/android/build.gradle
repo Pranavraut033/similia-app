@@ -1,0 +1,28 @@
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+group = 'com.similia.nativeutil'
+version = '0.1.0'
+
+android {
+  namespace 'com.similia.nativeutil'
+  compileSdkVersion 37
+
+  defaultConfig {
+    minSdkVersion 29
+    targetSdkVersion 37
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions {
+    jvmTarget = '17'
+  }
+}
+
+dependencies {
+  implementation project(':expo-modules-core')
+  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}

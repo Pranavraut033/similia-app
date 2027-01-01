@@ -1,0 +1,538 @@
+---
+import type { SiteCopy } from '../../content/site';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isHi = copy.lang === 'hi';
+
+const labels = isHi
+  ? {
+      ariaLabel:
+        'सिंक का चित्र: क्लिनिक Wi-Fi के भीतर QR कोड से जुड़ा एन्क्रिप्टेड फ़ोन, एन्क्रिप्टेड कनेक्शन से Windows/Mac के साथ सिंक होता है। .similia-bak बैकअप पासफ़्रेज़ से एन्क्रिप्ट होता है; Google Drive वैकल्पिक बैकअप है, आपकी मर्ज़ी।',
+      eyebrow: 'क्लिनिक Wi-Fi पर सिंक',
+      lanZone: 'क्लिनिक Wi-Fi के भीतर',
+      phoneTitle: 'ANDROID फ़ोन',
+      phoneShield: 'एन्क्रिप्टेड',
+      phoneTrusted: 'जुड़ा हुआ',
+      phoneRevoked: 'रिवोक',
+      tunnelTop: 'एन्क्रिप्टेड कनेक्शन',
+      qrBadge: 'ONE-TIME QR',
+      hlcDelta: 'सिंक',
+      blockedTag: 'सिंक अवरुद्ध',
+      desktopTitle: 'WINDOWS / MAC',
+      desktopSub: 'सुरक्षित कुंजी',
+      backupTag: 'बैकअप · पासफ़्रेज़',
+      airGap: 'आपकी मर्ज़ी',
+      cloudTitle: 'GOOGLE DRIVE',
+      cloudSub: 'वैकल्पिक बैकअप',
+      cloudFoot: 'पहले एन्क्रिप्ट',
+      statusPaired: 'QR कोड से जुड़ा',
+      statusRevoked: 'खोया फ़ोन हटाया गया',
+      statusDetailPaired: 'रिकॉर्ड क्लिनिक के अपने Wi-Fi पर दोनों ओर सिंक होते हैं।',
+      statusDetailRevoked: 'फ़ोन हटा दिया गया है और उसे आगे कुछ नहीं मिलता। क्लिनिक कंप्यूटर के रिकॉर्ड बने रहते हैं।',
+      btnToRevoke: 'खोया फ़ोन हटाएं',
+      btnToPair: 'फिर से जोड़ें',
+      legendLan: 'क्लिनिक Wi-Fi · QR',
+      legendBackup: 'कुंजी और बैकअप फ़ाइल',
+      legendCloud: 'वैकल्पिक एन्क्रिप्टेड बैकअप',
+    }
+  : {
+      ariaLabel:
+        'Sync illustration: inside clinic Wi-Fi, an encrypted Android phone paired by QR code syncs with the Windows or Mac computer over an encrypted link. A .similia-bak backup is encrypted with your passphrase; Google Drive is an optional backup, your choice.',
+      eyebrow: 'SYNC OVER CLINIC WI-FI',
+      lanZone: 'INSIDE CLINIC WI-FI',
+      phoneTitle: 'ANDROID PHONE',
+      phoneShield: 'ENCRYPTED',
+      phoneTrusted: 'PAIRED',
+      phoneRevoked: 'REVOKED',
+      tunnelTop: 'ENCRYPTED LINK',
+      qrBadge: 'ONE-TIME QR',
+      hlcDelta: 'SYNC',
+      blockedTag: 'SYNC BLOCKED',
+      desktopTitle: 'WINDOWS / MAC',
+      desktopSub: 'SAFE KEY STORE',
+      backupTag: 'BACKUP · PASSPHRASE',
+      airGap: 'YOUR CHOICE',
+      cloudTitle: 'GOOGLE DRIVE',
+      cloudSub: 'OPTIONAL BACKUP',
+      cloudFoot: 'ENCRYPTED FIRST',
+      statusPaired: 'Paired by QR code',
+      statusRevoked: 'Lost phone cut off',
+      statusDetailPaired: "Records sync both ways over the clinic's own Wi-Fi.",
+      statusDetailRevoked: 'The phone is cut off and gets nothing more. Records on the clinic computer stay.',
+      btnToRevoke: 'Cut off a lost phone',
+      btnToPair: 'Pair it again',
+      legendLan: 'Clinic Wi-Fi · QR pairing',
+      legendBackup: 'Keys and backup file',
+      legendCloud: 'Optional encrypted backup',
+    };
+---
+
+<figure
+  class="ps-root bg-[#fbf9f3] overflow-hidden"
+  data-privacy-graphic
+  data-ambient-svg
+  data-state="paired"
+>
+  <div class="border-b border-rule bg-paper-alt/60 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <span class="font-mono text-[11px] tracking-wider uppercase text-ink-muted">
+      {labels.eyebrow}
+    </span>
+    <span
+      class="ps-status-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium"
+      role="status"
+      aria-live="polite"
+      data-privacy-status
+      data-status-paired={labels.statusPaired}
+      data-status-revoked={labels.statusRevoked}
+      data-detail-paired={labels.statusDetailPaired}
+      data-detail-revoked={labels.statusDetailRevoked}
+    >
+      <span class="ps-status-dot h-2 w-2 rounded-full shrink-0" aria-hidden="true"></span>
+      <span data-privacy-status-text>{labels.statusPaired}</span>
+    </span>
+  </div>
+
+  <p class="px-3 pt-2 font-mono text-[11px] text-ink-muted sm:hidden">{isHi ? 'पूरा चित्र देखने के लिए खिसकाएं →' : 'Swipe to see the whole diagram →'}</p>
+  <div class="overflow-x-auto p-3 sm:p-4" tabindex="0" role="group" aria-label={isHi ? 'सिंक चित्र' : 'Sync diagram'}>
+    <svg
+      viewBox="0 0 960 290"
+      class="block w-full min-w-[680px] sm:min-w-0 h-auto"
+      role="img"
+      aria-label={labels.ariaLabel}
+    >
+      <defs>
+        <linearGradient id="ps-lan-light" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#efece5" stop-opacity="0.52" />
+        </linearGradient>
+        <linearGradient id="ps-device-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#f8f7f4" />
+        </linearGradient>
+        <pattern
+          id="ps-cloud-hatch"
+          width="10"
+          height="10"
+          patternTransform="rotate(35)"
+          patternUnits="userSpaceOnUse"
+        >
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#d4dad5" stroke-width="1.25" />
+        </pattern>
+      </defs>
+
+      <!-- INSIDE CLINIC WI-FI ZONE -->
+      <rect x="10" y="10" width="738" height="270" rx="10" fill="url(#ps-lan-light)" stroke="#1e4d3b" stroke-opacity="0.45" stroke-width="1.5" />
+      <rect x="22" y="20" width="180"height="24" rx="5" fill="#e6efe9" stroke="#1e4d3b" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="34" cy="32" r="3" fill="#1e4d3b" />
+      <text x="44" y="32" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="700" font-family="var(--font-mono)">
+        {labels.lanZone}
+      </text>
+
+      <!-- 1. ANDROID PHONE WITH SHIELD -->
+      <g class="ps-phone">
+        <rect x="34" y="58" width="150" height="202" rx="16" fill="url(#ps-device-fill)" stroke="#16201d" stroke-width="1.65" />
+        <!-- Top speaker slot -->
+        <rect x="91" y="66" width="36" height="4" rx="2" fill="#d4dad5" />
+        <!-- Inner screen -->
+        <rect x="44" y="78" width="130" height="128" rx="8" fill="#fbf9f3" stroke="#d4dad5" stroke-width="1.15" />
+
+        <!-- Subtle UI header inside phone -->
+        <rect x="44" y="78" width="130" height="22" rx="8" fill="#1e4d3b" />
+        <rect x="44" y="92" width="130" height="8" fill="#1e4d3b" />
+        <text x="109" y="90" text-anchor="middle" dominant-baseline="central" fill="#f2f0ea" font-size="9.5" font-weight="600" font-family="var(--font-mono)">
+          {labels.phoneTitle}
+        </text>
+
+        <!-- Shield emblem -->
+        <g transform="translate(109, 146)">
+          <path
+            class="ps-phone-shield"
+            d="M0 -28 L24 -18 v17 c0 16 -10 26 -24 32 c-14 -6 -24 -16 -24 -32 v-17 z"
+            fill="#e6efe9"
+            stroke="#1e4d3b"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+          />
+          <rect x="-8" y="-6" width="16" height="12" rx="2.5" fill="#ffffff" stroke="#1e4d3b" stroke-width="1.4" class="ps-shield-lock" />
+          <path d="M-5 -6 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#1e4d3b" stroke-width="1.5" stroke-linecap="round" class="ps-shield-lock" />
+        </g>
+
+        <text x="109" y="193" text-anchor="middle" dominant-baseline="central" fill="#4a5854" font-size="10" font-weight="600" font-family="var(--font-mono)">
+          {labels.phoneShield}
+        </text>
+
+        <!-- Phone Paired / Revoked Badge -->
+        <g class="ps-badge-paired">
+          <rect x="58" y="218" width="102" height="26" rx="13" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.25" />
+          <text x="109" y="231" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="700" font-family="var(--font-sans)">
+            {labels.phoneTrusted}
+          </text>
+        </g>
+        <g class="ps-badge-revoked">
+          <rect x="58" y="218" width="102" height="26" rx="13" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.35" />
+          <text x="109" y="231" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="10.5" font-weight="700" font-family="var(--font-sans)">
+            {labels.phoneRevoked}
+          </text>
+        </g>
+      </g>
+
+      <!-- 2. QR PAIRING RETICLE & BIDIRECTIONAL LINK -->
+      <g class="ps-tunnel">
+        <!-- Upper & lower link rails -->
+        <line class="ps-rail" x1="184" y1="126" x2="528" y2="126" stroke="#1e4d3b" stroke-width="1.6" stroke-dasharray="4 4" />
+        <line class="ps-rail" x1="184" y1="184" x2="528" y2="184" stroke="#1e4d3b" stroke-width="1.6" stroke-dasharray="4 4" />
+
+        <!-- Direction arrowheads -->
+        <path class="ps-rail" d="M520 121 l8 5 l-8 5" fill="none" stroke="#1e4d3b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="ps-rail" d="M192 179 l-8 5 l8 5" fill="none" stroke="#1e4d3b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Tunnel caption above -->
+        <rect x="280" y="64" width="152" height="22" rx="11" fill="#ffffff" stroke="#d4dad5" stroke-width="1.15" />
+        <text x="356" y="75" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10" font-weight="700" font-family="var(--font-mono)">
+          {labels.tunnelTop}
+        </text>
+
+        <!-- Gliding sync packets (unobstructed segment: Phone -> QR) -->
+        <g class="ps-packet-group ps-ambient ps-packet-r1">
+          <rect x="190" y="114" width="52" height="22" rx="4" fill="#1e4d3b" stroke="#16201d" stroke-width="1.1" />
+          <text x="216" y="125" text-anchor="middle" dominant-baseline="central" fill="#f2f0ea" font-size="9.5" font-weight="600" font-family="var(--font-mono)">
+            {labels.hlcDelta}
+          </text>
+        </g>
+
+        <!-- Gliding sync packets (unobstructed segment: Desktop -> QR) -->
+        <g class="ps-packet-group ps-ambient ps-packet-l1">
+          <rect x="466" y="172" width="52" height="22" rx="4" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.25" />
+          <text x="492" y="183" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="9.5" font-weight="700" font-family="var(--font-mono)">
+            {labels.hlcDelta}
+          </text>
+        </g>
+
+        <!-- Center 120s QR Pairing Reticle -->
+        <g class="ps-qr-reticle" transform="translate(356, 155)">
+          <rect x="-46" y="-46" width="92" height="92" rx="8" fill="#ffffff" stroke="#16201d" stroke-width="1.5" />
+          <!-- Reticle corner brackets -->
+          <path d="M-36 -24 v-12 h12 M24 -36 h12 v12 M36 24 v12 h-12 M-24 36 h-12 v-12" fill="none" stroke="#1e4d3b" stroke-width="2" stroke-linecap="round" />
+          <!-- Crisp geometric QR matrix motif -->
+          <g fill="#16201d">
+            <!-- Top-left finder -->
+            <rect x="-26" y="-26" width="16" height="16" rx="1.5" fill="none" stroke="#16201d" stroke-width="2.2" />
+            <rect x="-21" y="-21" width="6" height="6" />
+            <!-- Top-right finder -->
+            <rect x="10" y="-26" width="16" height="16" rx="1.5" fill="none" stroke="#16201d" stroke-width="2.2" />
+            <rect x="15" y="-21" width="6" height="6" />
+            <!-- Bottom-left finder -->
+            <rect x="-26" y="10" width="16" height="16" rx="1.5" fill="none" stroke="#16201d" stroke-width="2.2" />
+            <rect x="-21" y="15" width="6" height="6" />
+            <!-- Interior data cells -->
+            <rect x="-4" y="-24" width="6" height="6" />
+            <rect x="-4" y="-12" width="6" height="6" fill="#1e4d3b" />
+            <rect x="-4" y="0" width="6" height="6" />
+            <rect x="8" y="0" width="6" height="6" fill="#1e4d3b" />
+            <rect x="20" y="0" width="6" height="6" />
+            <rect x="-4" y="12" width="6" height="6" />
+            <rect x="10" y="12" width="6" height="6" fill="#1e4d3b" />
+            <rect x="20" y="20" width="6" height="6" />
+            <rect x="10" y="20" width="6" height="6" />
+          </g>
+        </g>
+
+        <!-- 120s QR label pill below reticle -->
+        <rect x="314" y="214" width="84" height="24" rx="12" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.15" class="ps-qr-pill" />
+        <text x="356" y="226" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="700" font-family="var(--font-mono)" class="ps-qr-pill-text">
+          {labels.qrBadge}
+        </text>
+
+        <!-- Revoke Bridge Gate (snaps shut over tunnel when revoked) -->
+        <g transform="translate(356, 155)">
+          <g class="ps-revoke-gate">
+            <rect x="-12" y="-66" width="24" height="132" rx="6" fill="#f6e7d6" stroke="#9e500a" stroke-width="2" />
+            <line x1="-12" y1="-44" x2="12" y2="-28" stroke="#9e500a" stroke-width="1.6" />
+            <line x1="-12" y1="-16" x2="12" y2="0" stroke="#9e500a" stroke-width="1.6" />
+            <line x1="-12" y1="12" x2="12" y2="28" stroke="#9e500a" stroke-width="1.6" />
+            <line x1="-12" y1="40" x2="12" y2="56" stroke="#9e500a" stroke-width="1.6" />
+            <rect x="-64" y="-15" width="128" height="30" rx="15" fill="#9e500a" stroke="#16201d" stroke-width="1.35" />
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="10.5" font-weight="700" font-family="var(--font-sans)">
+              {labels.blockedTag}
+            </text>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. WINDOWS / MAC DESKTOP COMPANION + OS KEYCHAIN + .similia-bak -->
+      <g class="ps-desktop">
+        <!-- Monitor frame -->
+        <rect x="528" y="58" width="198" height="134" rx="10" fill="url(#ps-device-fill)" stroke="#16201d" stroke-width="1.65" />
+        <rect x="536" y="66" width="182" height="22" rx="5" fill="#efece5" stroke="#d4dad5" stroke-width="1" />
+        <circle cx="548" cy="77" r="2.8" fill="#4a5854" opacity="0.5" />
+        <circle cx="558" cy="77" r="2.8" fill="#4a5854" opacity="0.5" />
+        <circle cx="568" cy="77" r="2.8" fill="#1e4d3b" opacity="0.7" />
+        <text x="642" y="77" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="9.5" font-weight="700" font-family="var(--font-mono)">
+          {labels.desktopTitle}
+        </text>
+
+        <!-- Keychain card inside desktop -->
+        <rect x="546" y="100" width="162" height="44" rx="6" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.3" />
+        <!-- Key glyph -->
+        <circle cx="568" cy="122" r="7" fill="#ffffff" stroke="#1e4d3b" stroke-width="1.6" />
+        <path d="M575 122 h16 m-5 0 v5 m-5 -5 v4" fill="none" stroke="#1e4d3b" stroke-width="1.6" stroke-linecap="round" />
+        <text x="644" y="122" text-anchor="middle" dominant-baseline="central" fill="#1e4d3b" font-size="10.5" font-weight="700" font-family="var(--font-sans)">
+          {labels.desktopSub}
+        </text>
+
+        <!-- Local sync ledger ticks -->
+        <line x1="548" y1="158" x2="646" y2="158" stroke="#4a5854" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="548" y1="170" x2="618" y2="170" stroke="#d4dad5" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="696" cy="164" r="7" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.4" />
+        <path d="M692.5 164 l2.5 2.5 l4.5 -5" fill="none" stroke="#1e4d3b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- Stand neck -->
+        <path d="M614 192 v14 M640 192 v14 M596 206 h62" fill="none" stroke="#16201d" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- .similia-bak encrypted archive pill below desktop -->
+        <rect x="536" y="218" width="182" height="34" rx="17" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.35" />
+        <text x="627" y="235" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="10.5" font-weight="700" font-family="var(--font-mono)">
+          {labels.backupTag}
+        </text>
+      </g>
+
+      <!-- Optional Google Drive backup -->
+      <g class="ps-cloud-zone">
+        <rect x="780" y="10" width="170" height="270" rx="10" fill="url(#ps-cloud-hatch)" stroke="#d4dad5" stroke-width="1.5" stroke-dasharray="6 4" />
+
+        <!-- Cloud icon -->
+        <g transform="translate(865, 114)">
+          <path
+            d="M-28 14 h54 a13 13 0 0 0 2 -25.8 a18 18 0 0 0 -35 -4.5 a14 14 0 0 0 -21 13.3 a11 11 0 0 0 0 17 z"
+            fill="#fbf9f3"
+            stroke="#4a5854"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <text x="865" y="168" text-anchor="middle" dominant-baseline="central" fill="#16201d" font-size="11.5" font-weight="700" font-family="var(--font-sans)">
+          {labels.cloudTitle}
+        </text>
+        <rect x="798" y="186" width="134" height="26" rx="5" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.2" />
+        <text x="865" y="199" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="11" font-weight="700" font-family="var(--font-mono)">
+          {labels.cloudSub}
+        </text>
+        <text x="865" y="232" text-anchor="middle" dominant-baseline="central" fill="#4a5854" font-size="10.5" font-weight="500" font-family="var(--font-sans)">
+          {labels.cloudFoot}
+        </text>
+      </g>
+
+      <!-- AIR-GAP WALL (rendered after Cloud zone so pill stays crisp and unobstructed) -->
+      <g>
+        <line x1="764" y1="40" x2="764" y2="276" stroke="#9e500a" stroke-opacity="0.55" stroke-width="1.75" stroke-dasharray="5 5" />
+        <rect x="734" y="18" width="60" height="20" rx="4" fill="#f6e7d6" stroke="#9e500a" stroke-width="1.15" />
+        <text x="764" y="28" text-anchor="middle" dominant-baseline="central" fill="#9e500a" font-size="7.5" font-weight="700" font-family="var(--font-mono)">
+          {labels.airGap}
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="border-t border-rule bg-paper px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="space-y-1">
+      <p class="text-xs text-ink font-medium m-0" data-privacy-status-detail>
+        {labels.statusDetailPaired}
+      </p>
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted list-none p-0 m-0">
+        <li class="inline-flex items-center gap-1.5">
+          <span class="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true"></span>
+          <span>{labels.legendLan}</span>
+        </li>
+        <li class="inline-flex items-center gap-1.5">
+          <span class="inline-block h-2 w-2 rounded-full bg-[#e59d56]" aria-hidden="true"></span>
+          <span>{labels.legendBackup}</span>
+        </li>
+        <li class="inline-flex items-center gap-1.5">
+          <span class="inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true"></span>
+          <span>{labels.legendCloud}</span>
+        </li>
+      </ul>
+    </div>
+
+    <button
+      type="button"
+      class="ps-toggle-btn btn-press inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-forest bg-forest-soft text-forest text-sm font-semibold hover:bg-forest hover:text-white cursor-pointer shrink-0"
+      aria-pressed="false"
+      data-privacy-toggle
+      data-label-paired={labels.btnToRevoke}
+      data-label-revoked={labels.btnToPair}
+    >
+      {labels.btnToRevoke}
+    </button>
+  </figcaption>
+</figure>
+
+<style>
+  .ps-status-pill {
+    background-color: var(--color-forest-soft);
+    color: var(--color-forest);
+    border: 1px solid color-mix(in srgb, var(--color-forest) 25%, transparent);
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .ps-status-dot {
+    background-color: var(--color-forest);
+    transition: background-color 220ms ease;
+  }
+
+  .ps-root[data-state='revoked'] .ps-status-pill {
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber);
+    border-color: color-mix(in srgb, var(--color-amber) 35%, transparent);
+  }
+
+  .ps-root[data-state='revoked'] .ps-status-dot {
+    background-color: var(--color-amber);
+  }
+
+  .ps-root[data-state='revoked'] .ps-toggle-btn {
+    border-color: var(--color-amber);
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber);
+  }
+
+  .ps-root[data-state='revoked'] .ps-toggle-btn:hover {
+    background-color: var(--color-amber);
+    color: var(--color-white);
+  }
+
+  /* Phone badge & shield state transitions */
+  .ps-badge-paired {
+    opacity: 1;
+    transition: opacity 220ms ease;
+  }
+
+  .ps-badge-revoked {
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .ps-root[data-state='revoked'] .ps-badge-paired {
+    opacity: 0;
+  }
+
+  .ps-root[data-state='revoked'] .ps-badge-revoked {
+    opacity: 1;
+  }
+
+  .ps-phone-shield,
+  .ps-shield-lock {
+    transition: fill 220ms ease, stroke 220ms ease;
+  }
+
+  .ps-root[data-state='revoked'] .ps-phone-shield {
+    fill: #f6e7d6;
+    stroke: #9e500a;
+  }
+
+  .ps-root[data-state='revoked'] .ps-shield-lock {
+    stroke: #9e500a;
+  }
+
+  /* Revoke bridge gate snaps vertically shut across both TLS rails */
+  .ps-revoke-gate {
+    opacity: 0;
+    transform: scaleY(0.18);
+    transition:
+      opacity 220ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ps-root[data-state='revoked'] .ps-revoke-gate {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .ps-root[data-state='revoked'] .ps-rail {
+    stroke: #9e500a;
+    opacity: 0.35;
+  }
+
+  .ps-root[data-state='revoked'] .ps-qr-reticle {
+    opacity: 0.35;
+  }
+
+  .ps-root[data-state='revoked'] .ps-qr-pill {
+    fill: #f6e7d6;
+    stroke: #9e500a;
+  }
+
+  .ps-root[data-state='revoked'] .ps-qr-pill-text {
+    fill: #9e500a;
+  }
+
+  /* Bidirectional gliding HLC delta packets constrained cleanly outside the QR card */
+  .ps-packet-r1 {
+    animation: ps-glide-right 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .ps-packet-l1 {
+    animation: ps-glide-left 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: -1.4s;
+  }
+
+  .ps-root[data-state='revoked'] .ps-packet-group {
+    opacity: 0;
+    animation-play-state: paused;
+  }
+
+  @keyframes ps-glide-right {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(62px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ps-glide-left {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    82% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(-60px);
+      opacity: 0;
+    }
+  }
+
+  .ps-root.is-offscreen .ps-ambient {
+    animation-play-state: paused !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-ambient {
+      animation: none !important;
+    }
+
+    .ps-revoke-gate,
+    .ps-status-pill,
+    .ps-phone-shield {
+      transition-duration: 120ms !important;
+    }
+  }
+</style>

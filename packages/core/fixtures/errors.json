@@ -1,0 +1,12 @@
+{
+  "about": "HTTP status of each code the computer answers with. The body is {code, message}. For new_epoch the message is the new epoch.",
+  "status": {
+    "bad_code": 401,
+    "revoked": 401,
+    "different_clinic": 409,
+    "not_set_up": 409,
+    "update_needed": 409,
+    "new_epoch": 409,
+    "failed": 500
+  }
+}

@@ -1,0 +1,38 @@
+---
+import type { SiteCopy } from '../content/site';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+---
+
+<footer class="border-t border-rule bg-paper">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="register-cell flex flex-col justify-between gap-6 border-x border-rule px-5 py-10 text-xs text-ink-muted md:flex-row md:items-center md:px-8 md:py-12">
+      <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+      <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-sm font-bold text-ink">
+          <span class="flex h-5 w-5 items-center justify-center rounded bg-forest font-serif text-xs text-white" aria-hidden="true">℞</span>
+          <span>Similia</span>
+        </div>
+        <p>{copy.footer.tagline}</p>
+        <p class="font-mono text-[11px]">{copy.footer.operator}</p>
+        <p class="font-mono text-[11px] text-amber">{copy.preRelease}</p>
+      </div>
+
+      <div class="space-y-1.5 md:text-right">
+        <p class="font-mono text-[11px]">
+          <a href={`mailto:${copy.footer.contact}`} class="inline-flex min-h-[36px] items-center underline hover:text-ink">{copy.footer.contact}</a>
+        </p>
+        <div class="flex flex-wrap gap-4 md:justify-end">
+          <a href={copy.privacyHref} class="inline-flex min-h-[36px] items-center underline hover:text-ink">{copy.footer.privacyLink}</a>
+          <a href={copy.altHref} hreflang={copy.altLocale} class="inline-flex min-h-[36px] items-center underline hover:text-ink">{copy.altLabel}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

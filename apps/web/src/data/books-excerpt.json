@@ -1,0 +1,34 @@
+{
+  "source": "William Boericke, Pocket Manual of Homoeopathic Materia Medica (1906) & Hahnemann Organon 6th ed. (1922) — Public Domain (CC0 1.0)",
+  "organon1": "The physician's high and only mission is to restore the sick to health, to cure, as it is termed. 1",
+  "entries": {
+    "aconitum": {
+      "remedy": "Aconitum Napellus",
+      "potency": "30C",
+      "heading": "Mind",
+      "source": "Boericke 1906",
+      "excerpt": "Great fear, anxiety, and worry accompany every ailment, however trivial. Forebodings and fears. Fears death, but believes that he will soon die; predicts the day. Fears the future, a crowd crossing the street.…"
+    },
+    "arsenicum": {
+      "remedy": "Arsenicum Album",
+      "potency": "200C",
+      "heading": "General",
+      "source": "Boericke 1906",
+      "excerpt": "A profoundly acting remedy on every organ and tissue. Its clear-cut characteristic symptoms and correspondence to many severe types of disease make its homoeopathic employment constant and certain. Its general…"
+    },
+    "belladonna": {
+      "remedy": "Belladonna",
+      "potency": "30C",
+      "heading": "Mind",
+      "source": "Boericke 1906",
+      "excerpt": "Hallucinations; sees monsters, hideous faces. Delirium; frightful images; furious; rages, bites, strikes; desire to escape. Loss of consciousness. Disinclined to talk. Perversity, with tears. Acuteness of ail…"
+    },
+    "bryonia": {
+      "remedy": "Bryonia",
+      "potency": "200C",
+      "heading": "General",
+      "source": "Boericke 1906",
+      "excerpt": "Acts on all serous membranes and the viscera they contain. The general character of the pain here pro- duced is a stiU-hing^ tearing; worse by motion^ better rest. These characteristic stitching pains, greatly…"
+    }
+  }
+}

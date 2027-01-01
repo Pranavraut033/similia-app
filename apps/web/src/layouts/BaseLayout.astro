@@ -1,0 +1,67 @@
+---
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/noto-sans-devanagari/400.css';
+import '@fontsource/noto-sans-devanagari/600.css';
+import '@fontsource/noto-sans-devanagari/700.css';
+import '../styles/global.css';
+import type { SiteCopy } from '../content/site';
+
+interface Props {
+  copy: SiteCopy;
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const { copy, title = copy.meta.title, description = copy.meta.description, path = copy.homeHref } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Similia',
+  operatingSystem: 'Android, Windows, macOS',
+  applicationCategory: 'MedicalApplication',
+  inLanguage: ['en', 'hi'],
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'INR',
+  },
+  description: copy.meta.description,
+};
+---
+
+<!doctype html>
+<html lang={copy.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-similia.svg" />
+    <meta property="og:locale" content={copy.lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F8F7F4" />
+    <link rel="alternate" hreflang="en" href={path.startsWith('/hi/') ? path.slice(3) || '/' : path} />
+    <link rel="alternate" hreflang="hi" href={path.startsWith('/hi/') ? path : `/hi${path}`} />
+    <script is:inline>document.documentElement.classList.add('has-motion');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-paper text-ink min-h-screen antialiased selection:bg-amber-soft selection:text-ink">
+    <a class="skip-link" href="#main-content">{copy.nav.skip}</a>
+    <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

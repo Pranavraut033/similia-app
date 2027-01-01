@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import HeroScene from './HeroScene.astro';
+import ClinicDeskDemo from './ClinicDeskDemo.astro';
+import VoiceEngineGraphic from './illustrations/VoiceEngineGraphic.astro';
+import ClassicalLibraryGraphic from './illustrations/ClassicalLibraryGraphic.astro';
+import WorkflowIcons from './illustrations/WorkflowIcons.astro';
+import PrivacySyncGraphic from './illustrations/PrivacySyncGraphic.astro';
+import DeviceShowcaseGraphic from './illustrations/DeviceShowcaseGraphic.astro';
+import Footer from './Footer.astro';
+import type { SiteCopy } from '../content/site';
+import booksExcerpt from '../data/books-excerpt.json';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isHi = copy.lang === 'hi';
+
+const PLATFORM_KEYS = ['android', 'windows', 'macos'] as const;
+
+const ROLE_CLEARANCE_PILLS = isHi
+  ? (['पूर्ण अधिकार', 'क्लिनिक', 'ऑडियो प्रतिबंधित'] as const)
+  : (['Full Access', 'Clinical', 'No Audio'] as const);
+
+const ROLE_PILL_STYLES = [
+  'border-forest/25 bg-forest-soft text-forest',
+  'border-rule bg-paper text-ink',
+  'border-amber/30 bg-amber-soft text-amber',
+] as const;
+---
+
+<BaseLayout copy={copy} path={copy.homeHref}>
+  <Header copy={copy} />
+
+  <main id="main-content">
+    <!-- Hero: Asymmetric 12-column sunlit stage -->
+    <section class="hero-sunlight border-b border-rule bg-paper overflow-x-clip">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="register-cell paper-grain border-x px-5 py-10 md:px-10 md:py-14 lg:py-16">
+          <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div class="min-w-0 lg:col-span-6">
+              <p class="mb-5 font-mono text-xs font-medium uppercase tracking-widest text-amber">
+                {copy.hero.eyebrow}
+              </p>
+
+              <h1 class="text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl xl:text-[3.25rem]">
+                <span class="hero-line-mask"><span class="hero-line text-balance" style="--line-delay: 0ms">{copy.hero.headlineLine1}</span></span>
+                <span class="hero-line-mask"><span class="hero-line text-balance text-forest" style="--line-delay: 110ms">{copy.hero.headlineLine2}</span></span>
+              </h1>
+
+              <div class="hero-sub-enter mt-6 space-y-6" style="--line-delay: 180ms">
+                <p class="max-w-xl text-base leading-relaxed text-ink-muted">
+                  {copy.hero.subhead}
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <a
+                    href="#desk"
+                    class="btn-press inline-flex min-h-[44px] items-center justify-center rounded bg-forest px-5 py-2.5 text-sm font-semibold text-white hover:bg-forest-hover"
+                  >
+                    {copy.hero.primaryCta}
+                  </a>
+                  <a
+                    href="#download"
+                    class="btn-press inline-flex min-h-[44px] items-center justify-center rounded border border-rule bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink"
+                  >
+                    {copy.hero.secondaryCta}
+                  </a>
+                </div>
+                <p class="font-mono text-xs text-amber">{copy.preRelease}</p>
+              </div>
+            </div>
+
+            <div class="min-w-0 lg:col-span-6">
+              <HeroScene copy={copy} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Signature Interactive Flow -->
+    <ClinicDeskDemo copy={copy} />
+
+    <!-- 02 / Offline Voice & Four Languages -->
+    <section id="voice" class="border-b border-rule bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.voice.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{copy.voice.headline}</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-ink-muted lg:col-span-5">{copy.voice.body}</p>
+        </div>
+
+        <div class="mb-10 register-cell border border-rule bg-white shadow-card" data-reveal>
+          <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+          <VoiceEngineGraphic copy={copy} />
+        </div>
+
+        <div class="border-l-2 border-amber bg-amber-soft/50 px-5 py-4">
+          <p class="text-xs font-semibold text-ink">{copy.voice.noteTitle}</p>
+          <p class="mt-1 text-xs leading-relaxed text-ink-muted">{copy.voice.noteBody}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Public-Domain Books -->
+    <section id="books" class="border-b border-rule bg-night text-night-ink">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-night-muted">{copy.books.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-night-ink md:text-4xl">{copy.books.headline}</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-night-muted lg:col-span-5">{copy.books.body}</p>
+        </div>
+
+        <div class="mb-10" data-reveal>
+          <ClassicalLibraryGraphic copy={copy} />
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+          <p class="text-xs leading-relaxed text-night-muted md:col-span-5">{copy.books.sourceNote}</p>
+          <blockquote class="register-cell border border-night-rule border-l-2 border-l-[#E59D56] bg-night-surface/70 px-5 py-4 md:col-span-7">
+            <span class="reg-dot reg-dot-tr night-dot" aria-hidden="true"></span>
+            <span class="reg-dot reg-dot-br night-dot" aria-hidden="true"></span>
+            <p class="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[#E59D56]">{copy.books.organonLabel}</p>
+            <p class="text-sm italic leading-relaxed text-night-ink">“{booksExcerpt.organon1}”</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Clinic Workflow -->
+    <section id="clinic" class="border-b border-rule bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.workflow.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{copy.workflow.headline}</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-ink-muted lg:col-span-5">{copy.workflow.body}</p>
+        </div>
+
+        <div class="grid grid-cols-1 border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3">
+          {copy.workflow.items.map((item, i) => (
+            <div class="register-cell card-lift border-b border-r border-rule bg-white p-6 md:p-7" data-reveal="card" style={`--stagger-ms: ${Math.min(i * 40, 240)}ms`}>
+              <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+              <div class="flex items-start justify-between gap-4">
+                <WorkflowIcons idx={item.idx} />
+                <span class="rounded border border-rule bg-paper px-2 py-0.5 font-mono text-xs font-semibold text-forest">{item.idx}</span>
+              </div>
+              <h3 class="mt-4 text-base font-semibold text-ink">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Privacy & Local Wi-Fi Sync -->
+    <section id="privacy" class="border-b border-rule bg-paper-alt/60">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+          <div class="lg:col-span-7">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.privacy.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{copy.privacy.headline}</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-ink-muted lg:col-span-5">{copy.privacy.body}</p>
+        </div>
+
+        <div class="mb-10 register-cell border border-rule bg-white shadow-card" data-reveal>
+          <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+          <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+          <PrivacySyncGraphic copy={copy} />
+        </div>
+
+        <div class="border border-rule bg-white">
+          <div class="border-b border-rule bg-paper px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            {copy.privacy.rolesTitle}
+          </div>
+          <div class="divide-y divide-rule">
+            {copy.privacy.roles.map((r, i) => {
+              const pillLabel = ROLE_CLEARANCE_PILLS[i] ?? ROLE_CLEARANCE_PILLS[0];
+              const pillStyle = ROLE_PILL_STYLES[i] ?? ROLE_PILL_STYLES[0];
+              return (
+                <div class="grid grid-cols-1 gap-2 px-6 py-4 md:grid-cols-12 md:items-center md:gap-4">
+                  <div class="flex flex-wrap items-center gap-2 md:col-span-4">
+                    <span class="text-sm font-semibold text-ink">{r.role}</span>
+                    <span class:list={['inline-flex items-center rounded border px-2 py-0.5 font-mono text-[10.5px] font-semibold tracking-wide', pillStyle]}>
+                      {pillLabel}
+                    </span>
+                  </div>
+                  <span class="text-sm leading-relaxed text-ink-muted md:col-span-8">{r.access}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Free Download -->
+    <section id="download" class="border-b border-rule bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-reveal>
+          <div class="max-w-2xl">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.download.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{copy.download.headline}</h2>
+            <p class="mt-3 font-mono text-xs text-amber">{copy.preRelease}</p>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-ink-muted">{copy.download.body}</p>
+        </div>
+
+        <div class="grid grid-cols-1 border border-rule divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
+          {copy.download.platforms.map((plat, i) => {
+            const platformKey = PLATFORM_KEYS[i] ?? 'android';
+            return (
+              <div class="register-cell card-lift flex flex-col justify-between bg-white p-6" data-reveal="card" style={`--stagger-ms: ${Math.min(i * 40, 240)}ms`}>
+                <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+                <div>
+                  <div class="mb-5 rounded border border-rule/80 bg-paper p-2">
+                    <DeviceShowcaseGraphic platform={platformKey} lang={copy.lang} />
+                  </div>
+                  <h3 class="text-lg font-semibold text-ink">{plat.name}</h3>
+                  <p class="mt-1 text-xs text-ink-muted">{plat.meta}</p>
+                  <p class="mt-4 font-mono text-[11px] text-amber">{plat.needsMarker}</p>
+                </div>
+                <div class="mt-6">
+                  <button
+                    type="button"
+                    disabled
+                    class="min-h-[44px] w-full cursor-not-allowed rounded border border-rule bg-paper px-4 py-2.5 text-xs font-semibold text-ink-muted"
+                  >
+                    {plat.ctaLabel}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / FAQ -->
+    <section class="bg-paper">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24" data-reveal>
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div class="lg:sticky lg:top-28 lg:col-span-4">
+            <p class="mb-3 font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.faq.eyebrow}</p>
+            <h2 class="text-3xl font-semibold tracking-tight text-ink">{copy.faq.headline}</h2>
+            <div class="mt-8 hidden items-center gap-3 border-t border-rule pt-6 lg:flex" aria-hidden="true">
+              <span class="flex h-10 w-10 items-center justify-center rounded border border-rule bg-folio font-serif text-xl font-semibold text-forest shadow-card">
+                ℞
+              </span>
+              <span class="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted">
+                {isHi ? 'सिमिलिया · क्लिनिक रजिस्टर' : 'Similia · Clinic Register'}
+              </span>
+            </div>
+          </div>
+
+          <div class="border-t border-rule divide-y divide-rule lg:col-span-8">
+            {copy.faq.items.map((item) => (
+              <details class="group py-3">
+                <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-2 text-base font-semibold text-ink">
+                  <span>{item.q}</span>
+                  <span class="shrink-0 font-mono text-sm text-ink-muted transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-2pb-3 max-w-2xl text-sm leading-relaxed text-ink-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer copy={copy} />
+
+  <script>
+    import '../scripts/illustrations';
+  </script>
+</BaseLayout>

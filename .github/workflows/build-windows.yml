@@ -1,0 +1,116 @@
+# Started by hand only. What it builds and checks: apps/desktop/windows/README.md.
+name: Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      installer_from_run:
+        description: Check the installer of this earlier run instead of building a new one (run id)
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    if: inputs.installer_from_run == ''
+    runs-on: windows-2022 # has Visual Studio C++, Rustup and Strawberry Perl
+    timeout-minutes: 75
+    env:
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      CARGO_TARGET_DIR: C:\t # OpenSSL makes long paths
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rust
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo --version
+          (Get-Command perl).Source
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            C:\t
+            !C:\t\release\bundle
+          key: windows-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: windows-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}-
+      - run: npm ci
+      - name: Build the books
+        run: |
+          npm run build:books
+          if ($LASTEXITCODE) { exit 1 }
+          # The texts come from a branch that can change: stop if they are not the ones recorded here.
+          git diff --exit-code -I '"generatedAt"' -- packages/books-pipeline/sources.manifest.json
+          if ($LASTEXITCODE) { exit 1 }
+          New-Item -ItemType Directory -Force apps/desktop/src-tauri/resources
+          Copy-Item packages/books-pipeline/dist/books.db apps/desktop/src-tauri/resources/books.db
+      - name: Test
+        working-directory: apps/desktop/src-tauri
+        run: cargo test --locked
+      - name: Build the installer
+        # Also after a failed test, so one run shows both kinds of failure. The run stays red.
+        if: ${{ !cancelled() && hashFiles('apps/desktop/src-tauri/resources/books.db') != '' }}
+        working-directory: apps/desktop
+        run: npm run tauri -- build -- --locked
+      - name: Needs no Visual C++ runtime, and its checksum
+        run: |
+          $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'VC\Tools\MSVC\**\Hostx64\x64\dumpbin.exe' | Select-Object -Last 1
+          $needs = & $dumpbin /dependents C:\t\release\similia-desktop.exe | Select-String '\.dll'
+          $needs
+          if (!$needs -or ($needs -match 'vcruntime|msvcp')) { throw 'needs a DLL that a clean Windows does not have' }
+          Get-FileHash C:\t\release\bundle\nsis\*-setup.exe | Format-List
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: similia-windows-setup
+          path: C:\t\release\bundle\nsis\*-setup.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !cancelled() }}
+        with:
+          path: |
+            ~/.cargo/registry
+            C:\t
+            !C:\t\release\bundle
+          key: windows-${{ hashFiles('apps/desktop/src-tauri/Cargo.lock') }}-${{ github.run_id }}
+
+  check:
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || inputs.installer_from_run != '') }}
+    runs-on: windows-2025 # another machine than the build's, close to Windows 11
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # to fetch the installer of an earlier run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Fetch the installer
+        run: gh run download ${{ inputs.installer_from_run || github.run_id }} --repo ${{ github.repository }} --name similia-windows-setup --dir C:\setup
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Install it and use it
+        run: node apps/desktop/windows/check.ts (Get-Item C:\setup\*-setup.exe).FullName C:\shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: check-pictures
+          path: C:\shots
+          retention-days: 3

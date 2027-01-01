@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+
+/* The same names and values as design/figma-plugin/code.js. */
+:root {
+  color-scheme: light;
+  --paper: #f8f7f4; --paper-alt: #efece5; --surface: #ffffff; --ink: #16201d; --ink-muted: #4a5854;
+  --forest: #1e4d3b; --forest-hover: #15382b; --forest-soft: #e6efe9; --on-forest: #ffffff;
+  --amber: #9e500a; --amber-soft: #f6e7d6; --rule: #d4dad5; --danger: #a62b2b; --danger-soft: #fcebeb;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111614; --paper-alt: #1a211e; --surface: #1f2724; --ink: #edf1ee; --ink-muted: #a9b7b1;
+  --forest: #86c7a8; --forest-hover: #a3d8bf; --forest-soft: #21382e; --on-forest: #0c1a14;
+  --amber: #f0a35c; --amber-soft: #3a2a18; --rule: #35413c; --danger: #ff9a92; --danger-soft: #3d2222;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-hover: var(--forest-hover);
+  --color-forest-soft: var(--forest-soft);
+  --color-on-forest: var(--on-forest);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-rule: var(--rule);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-white: #ffffff;
+  /* Windows draws Hindi in Nirmala UI, the Mac in Kohinoor. */
+  --font-sans: "Instrument Sans Variable", "Nirmala UI", "Kohinoor Devanagari", "Segoe UI Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  /* A box being typed in has a caret too, so its own edge is enough. */
+  .typed:focus-visible { outline: 1px solid var(--forest); outline-offset: -1px; border-color: var(--forest); }
+  /* A list or a page scrolls without the layout moving when its bar appears. */
+  .scrolls { overflow-y: auto; scrollbar-gutter: stable; }
+  input, textarea, select { font: inherit; color: inherit; }
+  ::placeholder { color: var(--ink-muted); opacity: 1; }
+  dialog::backdrop { background: rgb(10 16 14 / 0.45); }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+/* ---- the case page: two columns when there is room, one when there is not ---- */
+@layer components {
+  .case { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); grid-template-rows: minmax(0, 1fr); }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+/* Outside the layers, because it takes back the utilities that make two scrolling columns.
+   The line being typed stays at the bottom edge while its visit is on screen. */
+@container (max-width: 699.9px) {
+  .case { display: block; overflow-y: auto; scrollbar-gutter: stable; padding-bottom: 1rem; }
+  .case > * + * { margin-top: 1.5rem; }
+  .case .scrolls { overflow: visible; }
+  .composer { position: sticky; bottom: 0; z-index: 1; }
+}
+
+/* ---- motion: quick, small, and only where something changed ---- */
+@layer components {
+  .press { transition: transform 100ms ease-out, background-color 120ms, color 120ms, border-color 120ms, opacity 120ms; }
+  .press:active:not(:disabled) { transform: scale(0.97); }
+  .turn { transition: transform 150ms ease-out; }
+  .fold[open] > summary .turn { transform: rotate(90deg); }
+  .arrive { animation: arrive 140ms ease-out both; }
+  .unfold, .line, .vial { animation: drop 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .toasts { position: fixed; inset: 14px 212px auto auto; width: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
+  .toasts:popover-open { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .toast { animation: rise 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .sheet[open] { animation: grow 160ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .sheet[open]::backdrop { animation: arrive 160ms ease-out both; }
+  /* A symptom that is gone is crossed out, line by line, as with a pen. */
+  .strike { background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat; transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1); }
+  .strike[data-on] { background-size: 100% 1.5px; }
+  .pop { animation: pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .drawn > * { stroke-dasharray: 1; animation: draw 360ms 120ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .drawn > path { animation-delay: 380ms; animation-duration: 220ms; }
+  .shake { animation: shake 260ms ease-in-out; }
+  /* Shown only when waiting takes long enough to be noticed. */
+  .late { animation: arrive 150ms 300ms ease-out backwards; }
+  .away { animation: leave 150ms 300ms ease-in forwards; }
+  .late.turning { animation: arrive 150ms 300ms ease-out backwards, spin 900ms linear infinite; }
+}
+@keyframes arrive { from { opacity: 0; } }
+/* Lines and cards only move: a covered window pauses animations, and a case must never look empty. */
+@keyframes leave { to { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-5px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes grow { from { opacity: 0; transform: scale(0.97); } }
+@keyframes pop { from { transform: scale(0.6); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .press:active { transform: none !important; }
+  .late.turning { animation-duration: 1ms, 900ms !important; }
+}
+
+/* ---- printing: only the prescription, on A5. A Mac ignores the size and uses the printer's default paper. ---- */
+.print-only { display: none; }
+@page { size: A5 portrait; margin: 12mm; }
+@media print {
+  html, body { height: auto; background: #fff; }
+  #root { display: none; }
+  .print-only { display: block; }
+}

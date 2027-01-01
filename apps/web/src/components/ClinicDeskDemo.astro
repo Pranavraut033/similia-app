@@ -1,0 +1,1062 @@
+---
+import type { SiteCopy } from '../content/site';
+import booksExcerpt from '../data/books-excerpt.json';
+
+interface Props {
+  copy: SiteCopy;
+}
+
+const { copy } = Astro.props;
+const isHi = copy.lang === 'hi';
+const initialSample = copy.desk.samples[0]!;
+const initialBook = booksExcerpt.entries[initialSample.bookKey];
+const BASE_BARS = [18, 34, 24, 62, 48, 78, 30, 56, 86, 40, 26, 68, 52, 92, 44, 64, 30, 74, 38, 22, 58, 42, 66, 28];
+
+const pipeLabels = {
+  step1: isHi ? '01 आवाज़' : '01 Voice',
+  step2: '02 Boericke 1906',
+  step3: isHi ? '03 A5 नुस्खा' : '03 A5 prescription',
+  folioTag: 'Boericke · 1906',
+  stampText: isHi ? 'नुस्खे में दर्ज' : 'ADDED · ℞',
+  phoneLabel: isHi ? 'फ़ोन' : 'ANDROID',
+  desktopLabel: isHi ? 'डेस्कटॉप' : 'DESKTOP',
+  lanCaption: isHi ? 'लोकल Wi-Fi' : 'LOCAL WI-FI',
+};
+---
+
+<section
+  id="desk"
+  class="border-b border-rule bg-paper-alt/50"
+  aria-labelledby="desk-heading"
+>
+  <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-reveal>
+      <div class="max-w-2xl">
+        <div class="mb-3 flex flex-wrap items-center gap-2.5">
+          <span class="font-mono text-xs font-medium tracking-wider text-ink-muted">{copy.desk.eyebrow}</span>
+          <span class="rounded border border-amber/30 bg-amber-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-amber">
+            {copy.desk.badge}
+          </span>
+        </div>
+        <h2 id="desk-heading" class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+          {copy.desk.title}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-ink-muted">
+        {copy.desk.subtitle}
+      </p>
+    </div>
+
+    <div
+      class="desk-workbench register-cell border bg-white"
+      data-clinic-desk
+      data-reveal="card"
+      data-rx-empty={copy.desk.rxEmpty}
+      data-sync-idle={copy.desk.syncIdle}
+      data-sync-done={copy.desk.syncDone}
+      data-sync-busy={`${pipeLabels.lanCaption}…`}
+      data-play-label={copy.desk.playWave}
+      data-pause-label={copy.desk.pauseWave}
+    >
+      <span class="reg-dot reg-dot-tl" aria-hidden="true"></span>
+      <span class="reg-dot reg-dot-tr" aria-hidden="true"></span>
+      <span class="reg-dot reg-dot-bl" aria-hidden="true"></span>
+      <span class="reg-dot reg-dot-br" aria-hidden="true"></span>
+
+      <!-- Top 3-step illustrated signal pipeline strip -->
+      <div class="desk-pipeline border-b border-rule bg-[#f4f1ea] px-4 py-2.5 md:px-6" data-desk-pipeline>
+        <ol class="m-0 flex flex-wrap items-center justify-between gap-2 p-0 list-none">
+          <li class="pipe-node flex items-center gap-2 font-mono text-[11px] font-semibold text-ink" data-pipe-step="1">
+            <span class="pipe-dot h-2 w-2 rounded-full bg-amber" aria-hidden="true"></span>
+            <span>{pipeLabels.step1}</span>
+          </li>
+
+          <li class="hidden flex-1 items-center px-2 sm:flex" aria-hidden="true">
+            <svg class="pipe-connector h-4 w-full" viewBox="0 0 140 16" preserveAspectRatio="none" fill="none" data-pipe-conn="1">
+              <path d="M 2 8 H 134" stroke="#d4dad5" stroke-width="1.5" stroke-dasharray="3 4" />
+              <path class="pipe-signal-line" d="M 2 8 H 134" stroke="#9e500a" stroke-width="2" stroke-linecap="round" />
+              <polygon points="131,4.5 138,8 131,11.5" fill="#9e500a" opacity="0.72" />
+            </svg>
+          </li>
+
+          <li class="pipe-node flex items-center gap-2 font-mono text-[11px] font-semibold text-ink" data-pipe-step="2">
+            <span class="pipe-dot h-2 w-2 rounded-full bg-forest" aria-hidden="true"></span>
+            <span>{pipeLabels.step2}</span>
+          </li>
+
+          <li class="hidden flex-1 items-center px-2 sm:flex" aria-hidden="true">
+            <svg class="pipe-connector h-4 w-full" viewBox="0 0 140 16" preserveAspectRatio="none" fill="none" data-pipe-conn="2">
+              <path d="M 2 8 H 134" stroke="#d4dad5" stroke-width="1.5" stroke-dasharray="3 4" />
+              <path class="pipe-signal-line" d="M 2 8 H 134" stroke="#1e4d3b" stroke-width="2" stroke-linecap="round" />
+              <polygon points="131,4.5 138,8 131,11.5" fill="#1e4d3b" opacity="0.75" />
+            </svg>
+          </li>
+
+          <li class="pipe-node flex items-center gap-2 font-mono text-[11px] font-semibold text-ink" data-pipe-step="3">
+            <span class="pipe-dot h-2 w-2 rounded-full bg-forest" aria-hidden="true"></span>
+            <span>{pipeLabels.step3}</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Sliding pill segmented control for language samples -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-paper px-4 py-3 md:px-6">
+        <div class="seg-track" data-seg-track role="tablist" aria-label={copy.desk.tabLabel}>
+          <div class="seg-pill" data-seg-pill aria-hidden="true"></div>
+          {copy.desk.samples.map((sample, idx) => {
+            const book = booksExcerpt.entries[sample.bookKey];
+            return (
+              <button
+                type="button"
+                role="tab"
+                tabindex={idx === 0 ? 0 : -1}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-sample-btn
+                data-sample-id={sample.id}
+                data-lang-code={sample.langCode}
+                data-transcript={sample.transcript}
+                data-symptom={sample.matchedSymptom}
+                data-remedy={book.remedy}
+                data-potency={book.potency}
+                data-heading={book.heading}
+                data-source={book.source}
+                data-excerpt={book.excerpt}
+                class="seg-tab inline-flex min-h-[44px] items-center px-3.5 py-2 font-mono text-xs font-medium cursor-pointer"
+              >
+                {sample.tab}
+              </button>
+            );
+          })}
+        </div>
+
+        <span class="min-w-[19ch] md:text-right font-mono text-[11px] uppercase tracking-wider text-forest" data-desk-lang-code>
+          {initialSample.langCode} · OFFLINE
+        </span>
+      </div>
+
+      <!-- 3-column tactile clinic workbench -->
+      <div class="grid grid-cols-1 divide-y divide-rule lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <!-- Col 1: Editable Transcript + clinic mic capsule/padlock + live speaking-indicator waveform -->
+        <div class="p-5 md:p-6 lg:col-span-5">
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <label for="desk-transcript" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              {copy.desk.editLabel}
+            </label>
+            <span class="flex items-center gap-1.5 font-mono text-[11px] text-amber">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+              ENCRYPTED AUDIO
+            </span>
+          </div>
+
+          <div class="mb-3 flex items-center gap-2.5 rounded-md border border-rule bg-paper px-2.5 py-2">
+            <button
+              type="button"
+              data-wave-toggle
+              aria-pressed="false"
+              aria-label={copy.desk.playWave}
+              title={copy.desk.playWave}
+              class="btn-press flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded border border-rule bg-white text-xs font-bold text-forest hover:border-forest cursor-pointer"
+            >
+              <span data-wave-icon aria-hidden="true">▶</span>
+            </button>
+
+            <!-- Bespoke inline SVG clinic mic capsule + padlock glyph -->
+            <svg
+              class="h-9 w-9 shrink-0"
+              viewBox="0 0 38 38"
+              fill="none"
+              aria-hidden="true"
+            >
+              <!-- Desk mic capsule -->
+              <rect x="7" y="4.5" width="11" height="17" rx="5.5" fill="#fbf9f3" stroke="#16201d" stroke-width="1.4" />
+              <line x1="9.5" y1="9.5" x2="15.5" y2="9.5" stroke="#1e4d3b" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="9.5" y1="13" x2="15.5" y2="13" stroke="#1e4d3b" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="9.5" y1="16.5" x2="15.5" y2="16.5" stroke="#9e500a" stroke-width="1.1" stroke-linecap="round" />
+              <path d="M 4.5 16.5 C 4.5 21.8, 20.5 21.8, 20.5 16.5" stroke="#16201d" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="12.5" y1="21.5" x2="12.5" y2="27.5" stroke="#16201d" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="8" y1="27.5" x2="17" y2="27.5" stroke="#16201d" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Padlock badge (AES-256-GCM local custody) -->
+              <rect x="21" y="21.5" width="13" height="11" rx="2" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.4" />
+              <path d="M 24 21.5 V 18.8 A 3.5 3.5 0 0 1 31 18.8 V 21.5" stroke="#1e4d3b" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="27.5" cy="26.8" r="1.4" fill="#9e500a" />
+            </svg>
+
+            <div class="flex h-9 flex-1 items-center gap-1" data-wave-bars aria-hidden="true">
+              {BASE_BARS.map((h) => (
+                <span class="wave-bar" style={`--bar-level: ${(h / 100).toFixed(2)}`} />
+              ))}
+            </div>
+          </div>
+
+          <textarea
+            id="desk-transcript"
+            data-desk-transcript
+            rows="5"
+            class="desk-transcript-input w-full rounded-md border border-rule bg-paper/70 p-3 text-sm leading-[1.7] text-ink focus:border-forest focus:bg-white"
+          >{initialSample.transcript}</textarea>
+          <p class="mt-2 text-xs leading-relaxed text-ink-muted">{copy.desk.editHint}</p>
+        </div>
+
+        <!-- Col 2: Open Archival Materia Medica Folio Spread -->
+        <div class="bg-[#f5f1e8]/55 p-5 md:p-6 lg:col-span-4">
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              {copy.desk.bookPanelLabel}
+            </span>
+            <span class="font-mono text-[11px] font-medium text-forest" data-desk-source>{initialBook.source}</span>
+          </div>
+
+          <div class="book-card-swap" data-book-swap>
+            <!-- Invisible copies of every sample hold the tallest height, so switching tabs never moves the page -->
+            <div class="mb-2.5 grid justify-items-start">
+              {copy.desk.samples.map((sample) => (
+                <p class="invisible col-start-1 row-start-1 inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-medium" aria-hidden="true">
+                  ↗ {sample.matchedSymptom}
+                </p>
+              ))}
+              <p
+                class="desk-rubric-pill col-start-1 row-start-1 inline-flex items-center gap-1.5 self-start rounded border border-amber/25 bg-amber-soft/75 px-2.5 py-1 text-xs font-medium text-amber"
+                data-desk-symptom
+              >
+                ↗ {initialSample.matchedSymptom}
+              </p>
+            </div>
+
+            <!-- Archival Materia Medica open folio spread -->
+            <div class="desk-folio-spread relative rounded-md border border-[#16201d]/25 bg-forest/95 p-1.5 shadow-[4px_6px_16px_rgba(22,32,29,0.09)]">
+              <!-- Amber bookmark ribbon SVG -->
+              <svg
+                class="pointer-events-none absolute -top-0.5 right-4 z-20 h-11 w-5 drop-shadow-[1px_2px_2px_rgba(22,32,29,0.2)]"
+                viewBox="0 0 22 44"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 3 0 H 19 V 40 L 11 33 L 3 40 Z"
+                  fill="#9e500a"
+                  stroke="#16201d"
+                  stroke-width="1.2"
+                  stroke-linejoin="round"
+                />
+                <path d="M 6.5 0 V 34" stroke="#e59d56" stroke-width="1.3" stroke-opacity="0.72" />
+              </svg>
+
+              <div class="desk-folio-page relative overflow-hidden rounded-[4px] border border-[#16201d]/20 bg-[#fbf9f3] px-3.5 py-3.5 pl-5">
+                <!-- Vertical spine/gutter shading -->
+                <div class="desk-folio-gutter pointer-events-none absolute inset-y-0 left-0 w-5" aria-hidden="true"></div>
+
+                <div class="mb-2 flex items-center justify-between gap-2 border-b border-[#16201d]/12 pb-1.5 pr-6">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                    {pipeLabels.folioTag}
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-forest" data-desk-heading>
+                    {initialBook.heading}
+                  </span>
+                </div>
+
+                <div class="mb-2 flex items-baseline justify-between gap-2">
+                  <div class="grid">
+                    {copy.desk.samples.map((sample) => (
+                      <h3 class="invisible col-start-1 row-start-1 font-serif text-lg font-semibold" aria-hidden="true">{booksExcerpt.entries[sample.bookKey].remedy}</h3>
+                    ))}
+                    <h3 class="col-start-1 row-start-1 font-serif text-lg font-semibold text-ink" data-desk-remedy>{initialBook.remedy}</h3>
+                  </div>
+                  <span class="rounded border border-forest/25 bg-forest-soft px-1.5 py-0.5 font-mono text-xs font-semibold text-forest" data-desk-potency>
+                    {initialBook.potency}
+                  </span>
+                </div>
+
+                <div class="grid">
+                  {copy.desk.samples.map((sample) => (
+                    <blockquote class="desk-folio-quote invisible col-start-1 row-start-1 m-0 text-xs leading-[1.7]" aria-hidden="true">
+                      “{booksExcerpt.entries[sample.bookKey].excerpt}”
+                    </blockquote>
+                  ))}
+                  <blockquote class="desk-folio-quote col-start-1 row-start-1 m-0 text-xs leading-[1.7] text-ink/85" data-desk-excerpt>
+                    “{initialBook.excerpt}”
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-desk-add-btn
+            class="btn-press mt-3.5 grid min-h-[44px] w-full place-items-center rounded bg-forest px-4 py-2.5 text-xs font-semibold text-white hover:bg-forest-hover cursor-pointer"
+          >
+            <span class="col-start-1 row-start-1" data-add-idle>+ {copy.desk.addToRx}</span>
+            <span class="invisible col-start-1 row-start-1" data-add-done>✓ {copy.desk.addedToRx}</span>
+          </button>
+        </div>
+
+        <!-- Col 3: Perforated A5 Rx Pad + Illustrated Android <-> QR <-> Desktop LAN Sync -->
+        <div class="flex flex-col justify-between bg-paper/45 p-5 md:p-6 lg:col-span-3">
+          <div>
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                {copy.desk.rxPanelLabel}
+              </span>
+              <button
+                type="button"
+                data-desk-clear-btn
+                class="btn-press inline-flex min-h-[36px] items-center px-1.5font-mono text-[11px] text-ink-muted underline hover:text-ink cursor-pointer"
+              >
+                {copy.desk.rxClear}
+              </button>
+            </div>
+
+            <!-- Physical perforated A5 Rx pad -->
+            <div class="desk-rx-pad relative overflow-hidden rounded-b-md border border-t-0 border-[#16201d]/25 bg-[#fbf9f3] shadow-[3px_5px_12px_rgba(22,32,29,0.07)]">
+              <!-- Top dark forest pad binding strip + crisp SVG perforation teeth -->
+              <div class="h-2 w-full bg-forest" aria-hidden="true"></div>
+              <svg class="block h-2.5 w-full" viewBox="0 0 240 10" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="5" x2="240" y2="5" stroke="#16201d" stroke-opacity="0.28" stroke-width="1.25" stroke-dasharray="4 5" />
+                <circle cx="24" cy="5" r="2" fill="#efece5" stroke="#16201d" stroke-opacity="0.25" stroke-width="0.8" />
+                <circle cx="120" cy="5" r="2" fill="#efece5" stroke="#16201d" stroke-opacity="0.25" stroke-width="0.8" />
+                <circle cx="216" cy="5" r="2" fill="#efece5" stroke="#16201d" stroke-opacity="0.25" stroke-width="0.8" />
+              </svg>
+
+              <div class="relative min-h-36 px-3.5 pt-1.5 pb-3.5">
+                <!-- Subtle ℞ paper watermark -->
+                <span
+                  class="pointer-events-none absolute right-2.5 bottom-1 select-none font-serif text-6xl leading-none font-bold text-amber/[0.08]"
+                  aria-hidden="true"
+                >
+                  ℞
+                </span>
+
+                <!-- Animated ink-stamp feedback badge when adding a remedy -->
+                <span
+                  class="desk-rx-stamp pointer-events-none absolute top-2 right-2.5 z-20 rounded border-2 border-forest bg-[#fbf9f3]/92 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-forest"
+                  data-desk-rx-stamp
+                  aria-hidden="true"
+                >
+                  {pipeLabels.stampText}
+                </span>
+
+                <div class="mb-2 flex items-center justify-between border-b border-[#16201d]/18 pb-1.5">
+                  <span class="font-serif text-lg leading-none font-bold text-amber" aria-hidden="true">℞</span>
+                  <span class="font-mono text-[10px] text-ink-muted">A5 PDF · OFFLINE</span>
+                </div>
+                <ul class="relative z-10 space-y-2 text-xs" data-desk-rx-list aria-live="polite">
+                  <li class="leading-relaxed text-ink-muted" data-desk-rx-placeholder>{copy.desk.rxEmpty}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Illustrated Android Phone <-> QR Matrix <-> Desktop LAN Sync diagram -->
+          <div class="mt-4 border-t border-rule pt-3.5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-mono uppercase tracking-wider text-ink-muted">{copy.desk.syncStatus}</span>
+              <span class="inline-block h-2 w-2 rounded-full bg-forest" aria-hidden="true"></span>
+            </div>
+
+            <div
+              class="lan-sync-stage mt-2 rounded-md border border-rule bg-[#fbf9f3] px-2.5 py-2"
+              data-sync-track
+              aria-hidden="true"
+            >
+              <svg class="block h-16 w-full" viewBox="0 0 248 70" fill="none">
+                <!-- Local Wi-Fi dashed transfer arc from Android phone to Desktop -->
+                <path
+                  class="lan-arc-base"
+                  d="M 42 36 Q 124 4 206 36"
+                  stroke="#d4dad5"
+                  stroke-width="1.6"
+                  stroke-dasharray="4 4"
+                  stroke-linecap="round"
+                />
+                <path
+                  class="lan-arc-active"
+                  d="M 42 36 Q 124 4 206 36"
+                  stroke="#1e4d3b"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+
+                <!-- Subtle Wi-Fi wave ticks above QR center -->
+                <path class="lan-wifi-wave" d="M 116 14 A 11 11 0 0 1 132 14" stroke="#9e500a" stroke-width="1.25" stroke-linecap="round" opacity="0.5" />
+                <path class="lan-wifi-wave" d="M 119 18 A 7 7 0 0 1 129 18" stroke="#1e4d3b" stroke-width="1.25" stroke-linecap="round" opacity="0.6" />
+
+                <!-- Gliding encrypted packet along the Wi-Fi arc -->
+                <g class="lan-packet">
+                  <circle cx="0" cy="0" r="6" fill="#e6efe9" stroke="#1e4d3b" stroke-width="1.4" />
+                  <rect x="-2.6" y="-1" width="5.2" height="3.8" rx="0.8" fill="#9e500a" />
+                  <path d="M -1.5 -1 V -2.4 A 1.5 1.5 0 0 1 1.5 -2.4 V -1" stroke="#1e4d3b" stroke-width="1.1" />
+                </g>
+
+                <!-- Left node: Android Phone -->
+                <g>
+                  <rect x="14" y="20" width="24" height="36" rx="4" fill="#ffffff" stroke="#16201d" stroke-width="1.4" />
+                  <rect x="17" y="24" width="18" height="25" rx="1.2" fill="#e6efe9" stroke="#1e4d3b" stroke-width="0.9" />
+                  <line x1="23" y1="22" x2="29" y2="22" stroke="#16201d" stroke-width="1" stroke-linecap="round" />
+                  <circle cx="26" cy="52.5" r="1.3" fill="#16201d" />
+                  <path d="M 21 34 H 31 M 21 38 H 28" stroke="#1e4d3b" stroke-width="1.2" stroke-linecap="round" />
+                  <text x="26" y="65.5" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="7.2" font-weight="600" fill="#4a5854">
+                    {pipeLabels.phoneLabel}
+                  </text>
+                </g>
+
+                <!-- Center node: QR Matrix Tile -->
+                <g>
+                  <rect x="108" y="24" width="32" height="32" rx="3.5" fill="#ffffff" stroke="#16201d" stroke-width="1.35" />
+                  <!-- Finder squares -->
+                  <rect x="112" y="28" width="8" height="8" stroke="#16201d" stroke-width="1.4" />
+                  <rect x="114.6" y="30.6" width="2.8" height="2.8" fill="#16201d" />
+                  <rect x="128" y="28" width="8" height="8" stroke="#16201d" stroke-width="1.4" />
+                  <rect x="130.6" y="30.6" width="2.8" height="2.8" fill="#16201d" />
+                  <rect x="112" y="44" width="8" height="8" stroke="#16201d" stroke-width="1.4" />
+                  <rect x="114.6" y="46.6" width="2.8" height="2.8" fill="#16201d" />
+                  <!-- QR data modules -->
+                  <rect x="123" y="39" width="3" height="3" fill="#9e500a" />
+                  <rect x="128" y="41" width="3" height="3" fill="#1e4d3b" />
+                  <rect x="133" y="41" width="3" height="3" fill="#16201d" />
+                  <rect x="124" y="45" width="3" height="3" fill="#16201d" />
+                  <rect x="129" y="47" width="3.5" height="3.5" fill="#1e4d3b" />
+                  <rect x="133.5" y="46" width="2.5" height="5" fill="#16201d" />
+                  <text x="124" y="65.5" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="6.8" font-weight="600" fill="#9e500a">
+                    QR PAIRED
+                  </text>
+                </g>
+
+                <!-- Right node: Clinic Desktop Companion -->
+                <g>
+                  <rect x="196" y="22" width="38" height="26" rx="3" fill="#ffffff" stroke="#16201d" stroke-width="1.4" />
+                  <rect x="199.5" y="25.5" width="31" height="19" rx="1.2" fill="#fbf9f3" stroke="#16201d" stroke-opacity="0.35" stroke-width="1" />
+                  <path d="M 204 32 H 222 M 204 36 H 217 M 204 40 H 224" stroke="#1e4d3b" stroke-width="1.2" stroke-linecap="round" />
+                  <circle class="lan-desktop-led" cx="226" cy="31" r="2.2" fill="#d4dad5" />
+                  <path d="M 211 48 V 53.5 M 219 48 V 53.5 M 206 54 H 224" stroke="#16201d" stroke-width="1.4" stroke-linecap="round" />
+                  <text x="215" y="65.5" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="7.2" font-weight="600" fill="#4a5854">
+                    {pipeLabels.desktopLabel}
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <p class="mt-2 font-mono text-xs font-medium text-forest" data-desk-sync-text aria-live="polite">
+              {copy.desk.syncIdle}
+            </p>
+            <button
+              type="button"
+              data-desk-sync-btn
+              class="btn-press mt-2.5 min-h-[44px] w-full rounded border border-rule bg-white px-3 py-2 font-mono text-[11px] font-medium text-ink hover:border-ink cursor-pointer"
+            >
+              {copy.desk.syncAction}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-rule bg-paper px-5 py-2.5 text-[11px] leading-relaxed text-ink-muted md:px-6">
+        {copy.desk.disclaimer}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Pipeline animated SVG connector paths */
+  .pipe-signal-line {
+    stroke-dasharray: 28 140;
+    stroke-dashoffset: 168;
+    opacity: 0;
+  }
+
+  .pipe-connector.is-pulsing .pipe-signal-line {
+    opacity: 1;
+    animation: desk-pipe-pulse 620ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+
+  .pipe-node.is-active .pipe-dot {
+    box-shadow: 0 0 0 4px rgba(158, 80, 10, 0.2);
+  }
+
+  @keyframes desk-pipe-pulse {
+    from {
+      stroke-dashoffset: 168;
+      opacity: 0.95;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  /* Archival Materia Medica folio spread */
+  .desk-folio-gutter {
+    background: linear-gradient(
+      90deg,
+      rgba(22, 32, 29, 0.14) 0%,
+      rgba(22, 32, 29, 0.04) 45%,
+      rgba(22, 32, 29, 0) 100%
+    );
+  }
+
+  .desk-folio-quote::first-letter {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35em;
+    font-weight: 600;
+    color: var(--color-amber);
+  }
+
+  .desk-rubric-pill {
+    transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .desk-rubric-pill.is-rubric-flash {
+    background-color: #f6e7d6;
+    border-color: rgba(158, 80, 10, 0.65);
+    box-shadow: 0 0 0 3px rgba(229, 157, 86, 0.28);
+  }
+
+  /* Animated ink-stamp feedback badge on A5 Rx pad */
+  .desk-rx-stamp {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.25);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .desk-rx-stamp.is-stamped {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
+
+  /* Illustrated Android <-> QR <-> Desktop LAN sync stage */
+  .lan-arc-active {
+    stroke-dasharray: 184;
+    stroke-dashoffset: 184;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .lan-packet {
+    opacity: 0;
+    transform: translate(42px, 36px);
+  }
+
+  .lan-sync-stage.is-syncing .lan-arc-active {
+    opacity: 0.9;
+    animation: lan-arc-draw 640ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+
+  .lan-sync-stage.is-syncing .lan-packet {
+    opacity: 1;
+    animation: lan-packet-glide 640ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  }
+
+  .lan-sync-stage.is-synced .lan-arc-active {
+    opacity: 0.85;
+    stroke-dashoffset: 0;
+  }
+
+  .lan-sync-stage.is-synced .lan-desktop-led {
+    fill: var(--color-forest);
+  }
+
+  @keyframes lan-arc-draw {
+    from {
+      stroke-dashoffset: 184;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes lan-packet-glide {
+    0% {
+      opacity: 0;
+      transform: translate(42px, 36px) scale(0.85);
+    }
+    12% {
+      opacity: 1;
+    }
+    25% {
+      transform: translate(83px, 24px) scale(1);
+    }
+    50% {
+      transform: translate(124px, 20px) scale(1.06);
+    }
+    75% {
+      transform: translate(165px, 24px) scale(1);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(206px, 36px) scale(0.9);
+    }
+  }
+
+  /* Airy Devanagari typography so Hindi matras never clip */
+  :global(html[lang='hi']) .desk-transcript-input,
+  :global(html[lang='hi']) .desk-folio-quote,
+  :global(html[lang='hi']) .desk-workbench p,
+  :global(html[lang='hi']) .desk-workbench li {
+    line-height: 1.75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pipe-connector.is-pulsing .pipe-signal-line {
+      animation: none !important;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      opacity: 0.55;
+    }
+
+    .desk-rubric-pill,
+    .desk-rx-stamp {
+      transition: opacity 140ms ease, background-color 140ms ease !important;
+      transform: none !important;
+    }
+
+    .desk-rx-stamp.is-stamped {
+      transform: none !important;
+    }
+
+    .lan-sync-stage.is-syncing .lan-arc-active {
+      animation: none !important;
+      stroke-dashoffset: 0;
+      opacity: 0.7;
+    }
+
+    .lan-sync-stage.is-syncing .lan-packet {
+      animation: none !important;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import { addRemedyToDraft, sanitizeTranscriptText, type PrescriptionDraftItem } from '../scripts/clinic-desk-core';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.querySelector<HTMLElement>('[data-clinic-desk]');
+
+  if (root) {
+    const track = root.querySelector<HTMLElement>('[data-seg-track]');
+    const pill = root.querySelector<HTMLElement>('[data-seg-pill]');
+    const sampleButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sample-btn]'));
+    const textarea = root.querySelector<HTMLTextAreaElement>('[data-desk-transcript]');
+    const langCodeEl = root.querySelector<HTMLElement>('[data-desk-lang-code]');
+    const bookSwap = root.querySelector<HTMLElement>('[data-book-swap]');
+    const symptomEl = root.querySelector<HTMLElement>('[data-desk-symptom]');
+    const remedyEl = root.querySelector<HTMLElement>('[data-desk-remedy]');
+    const potencyEl = root.querySelector<HTMLElement>('[data-desk-potency]');
+    const headingEl = root.querySelector<HTMLElement>('[data-desk-heading]');
+    const sourceEl = root.querySelector<HTMLElement>('[data-desk-source]');
+    const excerptEl = root.querySelector<HTMLElement>('[data-desk-excerpt]');
+    const addBtn = root.querySelector<HTMLButtonElement>('[data-desk-add-btn]');
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-desk-clear-btn]');
+    const rxList = root.querySelector<HTMLUListElement>('[data-desk-rx-list]');
+    const rxStamp = root.querySelector<HTMLElement>('[data-desk-rx-stamp]');
+    const syncBtn = root.querySelector<HTMLButtonElement>('[data-desk-sync-btn]');
+    const syncTrack = root.querySelector<HTMLElement>('[data-sync-track]');
+    const syncText = root.querySelector<HTMLElement>('[data-desk-sync-text]');
+    const waveToggle = root.querySelector<HTMLButtonElement>('[data-wave-toggle]');
+    const waveIcon = root.querySelector<HTMLElement>('[data-wave-icon]');
+    const waveContainer = root.querySelector<HTMLElement>('[data-wave-bars]');
+    const waveBars = Array.from(root.querySelectorAll<HTMLElement>('.wave-bar'));
+    const pipeConn1 = root.querySelector<SVGSVGElement>('[data-pipe-conn="1"]');
+    const pipeConn2 = root.querySelector<SVGSVGElement>('[data-pipe-conn="2"]');
+    const pipeSteps = Array.from(root.querySelectorAll<HTMLElement>('[data-pipe-step]'));
+
+    const addIdle = root.querySelector<HTMLElement>('[data-add-idle]');
+    const addDone = root.querySelector<HTMLElement>('[data-add-done]');
+    const rxEmptyText = root.dataset.rxEmpty ?? 'Select a remedy excerpt to add it here.';
+    const syncIdleText = root.dataset.syncIdle ?? 'Ready';
+    const syncDoneText = root.dataset.syncDone ?? 'Synced';
+    const playLabel = root.dataset.playLabel ?? 'Play voice preview';
+    const pauseLabel = root.dataset.pauseLabel ?? 'Pause voice preview';
+
+    // ── Pipeline SVG pulse helper (cleaned up strictly via setTimeout) ──
+    const pipeTimers: Partial<Record<1 | 2, number>> = {};
+    let pipeStepTimer: number | null = null;
+
+    function pulsePipeline(stage: 1 | 2 | 3) {
+      const triggerConn = (idx: 1 | 2, el: SVGSVGElement | null) => {
+        if (!el) return;
+        const existing = pipeTimers[idx];
+        if (existing !== undefined) window.clearTimeout(existing);
+        el.classList.remove('is-pulsing');
+        void el.getBoundingClientRect();
+        el.classList.add('is-pulsing');
+        pipeTimers[idx] = window.setTimeout(() => {
+          el.classList.remove('is-pulsing');
+          delete pipeTimers[idx];
+        }, reducedMotion.matches ? 220 : 650);
+      };
+
+      if (stage === 1) {
+        triggerConn(1, pipeConn1);
+      } else if (stage === 2) {
+        triggerConn(2, pipeConn2);
+      } else {
+        triggerConn(1, pipeConn1);
+        triggerConn(2, pipeConn2);
+      }
+
+      if (pipeStepTimer !== null) window.clearTimeout(pipeStepTimer);
+      pipeSteps.forEach((step) => {
+        const num = Number(step.dataset.pipeStep);
+        step.classList.toggle('is-active', num === stage || (stage === 1 && num === 2) || (stage === 2 && num === 3));
+      });
+      pipeStepTimer = window.setTimeout(() => {
+        pipeSteps.forEach((step) => step.classList.remove('is-active'));
+        pipeStepTimer = null;
+      }, 650);
+    }
+
+    // ── Sliding pill spring (ui-interactions/sliding-pill-segmented-control: STIFFNESS=400, DAMPING=30) ──
+    const STIFFNESS = 400;
+    const DAMPING = 30;
+    let activeBtn = sampleButtons[0]!;
+    let pillX = 0, pillY = 0, pillW = 0, pillH = 0;
+    let velX = 0, velY = 0, velW = 0, velH = 0;
+    let targetX = 0, targetY = 0, targetW = 0, targetH = 0;
+    let springRaf = 0;
+    let lastTs = 0;
+
+    function applyPillStyle() {
+      if (!pill) return;
+      pill.style.transform = `translate3d(${pillX.toFixed(2)}px, ${pillY.toFixed(2)}px, 0)`;
+      pill.style.width = `${Math.max(0, pillW).toFixed(2)}px`;
+      pill.style.height = `${Math.max(0, pillH).toFixed(2)}px`;
+    }
+
+    function measureTarget(btn: HTMLButtonElement) {
+      if (!track) return;
+      targetX = btn.offsetLeft;
+      targetY = btn.offsetTop;
+      targetW = btn.offsetWidth;
+      targetH = btn.offsetHeight;
+    }
+
+    function snapPill(btn: HTMLButtonElement) {
+      if (springRaf) {
+        window.cancelAnimationFrame(springRaf);
+        springRaf = 0;
+        lastTs = 0;
+      }
+      measureTarget(btn);
+      pillX = targetX; pillY = targetY; pillW = targetW; pillH = targetH;
+      velX = velY = velW = velH = 0;
+      applyPillStyle();
+      track?.classList.add('is-ready');
+    }
+
+    function stepSpring(ts: number) {
+      const dt = Math.min(0.032, lastTs ? (ts - lastTs) / 1000 : 1 / 60);
+      lastTs = ts;
+      const step = (pos: number, vel: number, tgt: number): [number, number] => {
+        const acc = STIFFNESS * (tgt - pos) - DAMPING * vel;
+        const nv = vel + acc * dt;
+        return [pos + nv * dt, nv];
+      };
+      [pillX, velX] = step(pillX, velX, targetX);
+      [pillY, velY] = step(pillY, velY, targetY);
+      [pillW, velW] = step(pillW, velW, targetW);
+      [pillH, velH] = step(pillH, velH, targetH);
+      applyPillStyle();
+
+      const done =
+        Math.abs(targetX - pillX) < 0.25 &&
+        Math.abs(targetY - pillY) < 0.25 &&
+        Math.abs(targetW - pillW) < 0.25 &&
+        Math.abs(targetH - pillH) < 0.25 &&
+        Math.abs(velX) < 0.5 &&
+        Math.abs(velW) < 0.5;
+      if (done) {
+        pillX = targetX; pillY = targetY; pillW = targetW; pillH = targetH;
+        applyPillStyle();
+        springRaf = 0;
+        lastTs = 0;
+      } else {
+        springRaf = window.requestAnimationFrame(stepSpring);
+      }
+    }
+
+    function movePillTo(btn: HTMLButtonElement) {
+      activeBtn = btn;
+      measureTarget(btn);
+      if (reducedMotion.matches) {
+        snapPill(btn);
+        return;
+      }
+      if (!springRaf) {
+        lastTs = 0;
+        springRaf = window.requestAnimationFrame(stepSpring);
+      }
+    }
+
+    // Initialize pill position on first layout
+    snapPill(activeBtn);
+    window.addEventListener('resize', () => snapPill(activeBtn), { passive: true });
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => snapPill(activeBtn));
+    }
+
+    // ── Speaking-indicator live waveform (SYLLABLE_MS=130, ATTACK_MS=50, RELEASE_MS=160) ──
+    const SYLLABLE_MS = 130;
+    const baseLevels = waveBars.map((b) => Number.parseFloat(getComputedStyle(b).getPropertyValue('--bar-level')) || 0.35);
+    const prevLevels = [...baseLevels];
+    let waveTimer: number | null = null;
+    let wavePlaying = false;
+    let wavePhase = 0;
+
+    function tickWaveform() {
+      wavePhase += 0.65;
+      waveBars.forEach((bar, i) => {
+        const envelope = 0.55 + 0.45 * Math.sin(wavePhase + i * 0.42);
+        const ripple = 0.5 + 0.5 * Math.sin(wavePhase * 1.9 + i * 0.9);
+        const next = Math.min(1, Math.max(0.16, baseLevels[i]! * 0.5 + envelope * ripple * 0.72));
+        const attacking = next > prevLevels[i]!;
+        bar.classList.toggle('is-attack', attacking);
+        bar.style.setProperty('--bar-level', next.toFixed(2));
+        prevLevels[i] = next;
+      });
+    }
+
+    function setWavePlaying(play: boolean) {
+      wavePlaying = play && !reducedMotion.matches;
+      waveToggle?.setAttribute('aria-pressed', String(wavePlaying));
+      waveToggle?.setAttribute('aria-label', wavePlaying ? pauseLabel : playLabel);
+      waveToggle?.setAttribute('title', wavePlaying ? pauseLabel : playLabel);
+      if (waveIcon) waveIcon.textContent = wavePlaying ? '❚❚' : '▶';
+      waveContainer?.classList.toggle('wave-active', wavePlaying);
+
+      if (waveTimer !== null) {
+        window.clearInterval(waveTimer);
+        waveTimer = null;
+      }
+      if (wavePlaying) {
+        tickWaveform();
+        waveTimer = window.setInterval(tickWaveform, SYLLABLE_MS);
+      } else {
+        waveBars.forEach((bar, i) => {
+          bar.classList.remove('is-attack');
+          bar.style.setProperty('--bar-level', baseLevels[i]!.toFixed(2));
+          prevLevels[i] = baseLevels[i]!;
+        });
+      }
+    }
+
+    waveToggle?.addEventListener('click', () => setWavePlaying(!wavePlaying));
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && wavePlaying) setWavePlaying(false);
+    });
+    if ('IntersectionObserver' in window) {
+      const waveIo = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting && wavePlaying) setWavePlaying(false);
+        }
+      });
+      waveIo.observe(root);
+    }
+
+    // ── Desk state ──
+    let currentRemedy = activeBtn.dataset.remedy ?? '';
+    let currentPotency = activeBtn.dataset.potency ?? '30C';
+    let rxItems: PrescriptionDraftItem[] = [];
+    let swapTimer: number | null = null;
+    let rubricTimer: number | null = null;
+    let stampTimer: number | null = null;
+    let syncTimer: number | null = null;
+
+    function flashRubric() {
+      if (!symptomEl) return;
+      if (rubricTimer !== null) window.clearTimeout(rubricTimer);
+      symptomEl.classList.remove('is-rubric-flash');
+      void symptomEl.offsetWidth;
+      symptomEl.classList.add('is-rubric-flash');
+      rubricTimer = window.setTimeout(() => {
+        symptomEl.classList.remove('is-rubric-flash');
+        rubricTimer = null;
+      }, 520);
+    }
+
+    function flashRxStamp() {
+      if (!rxStamp) return;
+      if (stampTimer !== null) window.clearTimeout(stampTimer);
+      rxStamp.classList.remove('is-stamped');
+      void rxStamp.offsetWidth;
+      rxStamp.classList.add('is-stamped');
+      stampTimer = window.setTimeout(() => {
+        rxStamp.classList.remove('is-stamped');
+        stampTimer = null;
+      }, 1250);
+    }
+
+    function renderRx(animateLast = false) {
+      if (!rxList) return;
+      rxList.textContent = '';
+      if (rxItems.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'leading-relaxed text-ink-muted';
+        li.textContent = rxEmptyText;
+        rxList.appendChild(li);
+        return;
+      }
+      rxItems.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className =
+          'flex items-baseline justify-between gap-2 border-b border-rule/70 pb-1.5 last:border-b-0 last:pb-0' +
+          (animateLast && idx === rxItems.length - 1 ? ' rx-item-enter' : '');
+        const left = document.createElement('span');
+        left.className = 'font-medium text-ink';
+        left.textContent = item.remedy;
+        const right = document.createElement('span');
+        right.className = 'font-mono text-[11px] font-semibold text-forest';
+        right.textContent = `${item.potency} · ${item.dose}`;
+        li.append(left, right);
+        rxList.appendChild(li);
+      });
+    }
+
+    function applyBookData(btn: HTMLButtonElement) {
+      if (symptomEl) symptomEl.textContent = `↗ ${btn.dataset.symptom ?? ''}`;
+      currentRemedy = btn.dataset.remedy ?? '';
+      currentPotency = btn.dataset.potency ?? '30C';
+      if (remedyEl) remedyEl.textContent = currentRemedy;
+      if (potencyEl) potencyEl.textContent = currentPotency;
+      if (headingEl) headingEl.textContent = btn.dataset.heading ?? '';
+      if (sourceEl) sourceEl.textContent = btn.dataset.source ?? '';
+      if (excerptEl) excerptEl.textContent = `“${btn.dataset.excerpt ?? ''}”`;
+      showAddState();
+    }
+
+    // Both labels share one grid cell, so the button keeps its size
+    function showAddState() {
+      const added = rxItems.some((item) => item.remedy === currentRemedy && item.potency === currentPotency);
+      addIdle?.classList.toggle('invisible', added);
+      addDone?.classList.toggle('invisible', !added);
+    }
+
+    function resetSync() {
+      if (syncTimer !== null) window.clearTimeout(syncTimer);
+      syncTimer = null;
+      syncTrack?.classList.remove('is-synced', 'is-syncing');
+      if (syncText) syncText.textContent = syncIdleText;
+    }
+
+    // What the visitor typed, kept per sample
+    const drafts = new Map<HTMLButtonElement, string>();
+
+    function selectSample(btn: HTMLButtonElement, focusTab = false) {
+      if (textarea) drafts.set(activeBtn, textarea.value);
+      for (const b of sampleButtons) {
+        const isSelected = b === btn;
+        b.setAttribute('aria-selected', String(isSelected));
+        b.tabIndex = isSelected ? 0 : -1;
+      }
+      if (focusTab) btn.focus();
+      movePillTo(btn);
+      pulsePipeline(1);
+      if (textarea) textarea.value = drafts.get(btn) ?? btn.dataset.transcript ?? '';
+      if (langCodeEl) langCodeEl.textContent = `${btn.dataset.langCode ?? ''} · OFFLINE`;
+
+      // Cross-fade book match card via timer (never hanging on transitionend)
+      if (swapTimer !== null) window.clearTimeout(swapTimer);
+      if (bookSwap && !reducedMotion.matches) {
+        bookSwap.classList.add('is-swapping');
+        swapTimer = window.setTimeout(() => {
+          applyBookData(btn);
+          bookSwap.classList.remove('is-swapping');
+          flashRubric();
+          swapTimer = null;
+        }, 140);
+      } else {
+        applyBookData(btn);
+        flashRubric();
+      }
+
+      // Brief 1-shot pulse across waveform to echo language change when paused
+      if (!wavePlaying && !reducedMotion.matches) {
+        tickWaveform();
+        window.setTimeout(() => {
+          if (!wavePlaying) {
+            waveBars.forEach((bar, i) => {
+              bar.style.setProperty('--bar-level', baseLevels[i]!.toFixed(2));
+              prevLevels[i] = baseLevels[i]!;
+            });
+          }
+        }, 200);
+      }
+    }
+
+    sampleButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectSample(btn));
+      btn.addEventListener('keydown', (event: KeyboardEvent) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          const next = sampleButtons[(idx + 1) % sampleButtons.length]!;
+          selectSample(next, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const prev = sampleButtons[(idx - 1 + sampleButtons.length) % sampleButtons.length]!;
+          selectSample(prev, true);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          selectSample(sampleButtons[0]!, true);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          selectSample(sampleButtons[sampleButtons.length - 1]!, true);
+        }
+      });
+    });
+
+    textarea?.addEventListener('input', () => {
+      if (textarea.value.length > 1200) {
+        textarea.value = sanitizeTranscriptText(textarea.value, 1200);
+      }
+    });
+
+    addBtn?.addEventListener('click', () => {
+      const next = addRemedyToDraft(rxItems, {
+        remedy: currentRemedy,
+        potency: currentPotency,
+        dose: '4 pills BD',
+      });
+      // Already on the pad: a second click does nothing
+      if (next.length === rxItems.length) return;
+      rxItems = next;
+      renderRx(true);
+      pulsePipeline(2);
+      flashRxStamp();
+      showAddState();
+      resetSync();
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      if (rxItems.length === 0) return;
+      rxItems = [];
+      renderRx(false);
+      if (stampTimer !== null) {
+        window.clearTimeout(stampTimer);
+        stampTimer = null;
+      }
+      rxStamp?.classList.remove('is-stamped');
+      showAddState();
+      resetSync();
+    });
+
+    syncBtn?.addEventListener('click', () => {
+      if (!syncText || syncTimer !== null) return;
+      pulsePipeline(3);
+      syncTrack?.classList.remove('is-synced', 'is-syncing');
+      // Force reflow so repeat clicks replay the glide cleanly
+      void syncTrack?.offsetWidth;
+      syncTrack?.classList.add('is-syncing');
+      syncText.textContent = root.dataset.syncBusy ?? '';
+      syncTimer = window.setTimeout(() => {
+        syncTrack?.classList.remove('is-syncing');
+        syncTrack?.classList.add('is-synced');
+        syncText.textContent = syncDoneText;
+        syncTimer = null;
+      }, 650);
+    });
+  }
+</script>
