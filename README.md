@@ -172,4 +172,4 @@ The text comes from [a third-party compilation](https://github.com/drsamonline/h
 
 [PolyForm Shield 1.0.0](LICENSE.md): you may read, use, change and share the code for anything except a product that competes with Similia. This is source-available, not open source. Keep the line in [NOTICE](NOTICE) with every copy.
 
-The book texts are not covered by it. They come from CC0 1.0 sources, listed in [sources.manifest.json](packages/books-pipeline/sources.manifest.json).
+The book texts are not covered by it. They come from a compilation that states CC0 1.0, which has not been verified; its files are listed in [sources.manifest.json](packages/books-pipeline/sources.manifest.json).

@@ -17,7 +17,7 @@ Screenshots are blocked on purpose.
 
 ## 2. Windows computer
 
-1. Open the setup file, `Similia_0.1.0_x64-setup.exe`. Windows says **"Windows protected your PC"** because the file is not signed. Choose **More info**, then **Run anyway**.
+1. Open the setup file, `Similia_0.1.0_x64-setup.exe`. Windows says **"Windows protected your PC"** because the file is not signed. Choose **More info**, then **Run anyway**. If the browser holds the download back, choose to keep it. If Windows blocks the file and offers no **Run anyway** (Smart App Control on some Windows 11 computers), stop and tell whoever sent you the file. Do not turn the protection off.
 2. Allow it to make changes. It needs that to let your phone through the firewall.
 3. In Windows, open **Settings, Network & internet, Wi-Fi**, your network, and choose **Private network**. On a Public network the phone cannot connect.
 4. If Windows asks whether Similia may use the network, tick **Private networks** only and allow it.
