@@ -1,7 +1,7 @@
 // Installs the real installer on GitHub's throwaway Windows machine and uses the app in its own window.
 //   node check.ts <setup.exe> <folder for pictures>
 // The app is the release build, unchanged. Its window is reached through WebView2's own debugging port,
-// which an environment variable opens for this run only.
+// which a registry setting for this one program opens. The environment variable for it was ignored here.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readSync, writeFileSync } from 'node:fs';
@@ -103,7 +103,9 @@ async function picture(name: string): Promise<void> {
 }
 
 async function start(): Promise<void> {
-  spawn(EXE, [], { detached: true, stdio: 'ignore', env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222' } }).unref();
+  ps(`$k='HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $k -Force | Out-Null;
+    New-ItemProperty $k -Name similia-desktop.exe -Value '--remote-debugging-port=9222' -Force | Out-Null`);
+  spawn(EXE, [], { detached: true, stdio: 'ignore' }).unref();
   const url = await until('the window and its debugging port', 60, async () => {
     const list = (await (await fetch(DEBUG)).json()) as { type: string; url: string; webSocketDebuggerUrl: string }[];
     return list.find((t) => t.type === 'page' && t.url.includes('tauri.localhost'))?.webSocketDebuggerUrl;
@@ -154,6 +156,12 @@ const install = () => ps(`$p=Start-Process $env:SETUP -ArgumentList '/S' -Wait -
 
 // ---- the checks ----
 
+/** Everything else needs the window, so without it the run stops here and says what WebView2 was started with. */
+function stop(): void {
+  console.log(ps(`Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine`));
+  process.exit(1);
+}
+
 await check('Silent install', () => {
   const from = Date.now();
   install();
@@ -170,6 +178,7 @@ await check('Opens in its own window, empty, with its books and its sync running
   await picture('1-first-start');
   return page(`document.title + ', WebView2 ' + navigator.userAgent.match(/Edg\\/([\\d.]+)/)?.[1]`);
 });
+if (bad) stop();
 await check('Firewall: one rule for TCP 47821 and one for finding the computer, Domain and Private only', () => {
   assert.deepEqual(firewallRules().sort(), [
     `Similia discovery|Inbound|Allow|True|Domain, Private|UDP|5353|${EXE}`,
